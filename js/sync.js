@@ -95,6 +95,8 @@
       if (syncStatus) {
         syncStatus.dataset.state = currentSyncState;
         const label = detail || stateConfig.label;
+        syncStatus.tabIndex = 0;
+        syncStatus.dataset.tooltip = label;
         syncStatus.setAttribute("aria-label", label);
         syncStatus.setAttribute("title", label);
         syncStatus.setAttribute("aria-busy", String(currentSyncState === "saving"));
@@ -770,4 +772,12 @@
         return;
       }
       window.addEventListener("load", () => void initCloudSync(), { once: true });
+    }
+
+    if (syncStatus) {
+      syncStatus.addEventListener("click", () => {
+        syncStatus.classList.toggle("is-tooltip-open");
+        syncStatus.focus({ preventScroll: true });
+      });
+      syncStatus.addEventListener("blur", () => syncStatus.classList.remove("is-tooltip-open"));
     }

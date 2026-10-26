@@ -77,7 +77,7 @@
       return `${AI_PROVIDER_CONFIG_PREFIX}${id}`;
     }
 
-    function readAiProviderId(key, fallback = "gemini") {
+    function readAiProviderId(key, fallback = "none") {
       try {
         const value = String(window.localStorage.getItem(key) || "").trim();
         if (value === "none") return "none";
@@ -87,8 +87,31 @@
       }
     }
 
+    function detectConfiguredProviderId() {
+      return AI_PROVIDER_ORDER.find((id) => {
+        const config = readAiProviderConfig(id);
+        return aiProviderHasKey(config) && aiProviderHasModel(config);
+      }) || "none";
+    }
+
     function getPrimaryProviderId() {
-      return readAiProviderId(AI_PROVIDER_PRIMARY_KEY, "gemini");
+      let stored = null;
+      try {
+        stored = window.localStorage.getItem(AI_PROVIDER_PRIMARY_KEY);
+      } catch (error) {
+        stored = null;
+      }
+      // First run with an existing key: remember the provider we already found,
+      // so the settings card opens on the provider that actually answers.
+      if (stored === null || stored === "") {
+        const detected = detectConfiguredProviderId();
+        if (detected !== "none") {
+          saveProviderSlot("primary", detected);
+          return detected;
+        }
+        return "none";
+      }
+      return readAiProviderId(AI_PROVIDER_PRIMARY_KEY, "none");
     }
 
     function getBackupProviderId() {
@@ -753,7 +776,11 @@
     /* ---------- provider settings UI ---------- */
 
     function providerSlotId(slot) {
-      return slot === "backup" ? getBackupProviderId() : getPrimaryProviderId();
+      // The card shows the stored choice, not an auto-resolved one: otherwise a
+      // freshly picked provider without a key would snap back to "none".
+      return slot === "backup"
+        ? readAiProviderId(AI_PROVIDER_BACKUP_KEY, "none")
+        : readAiProviderId(AI_PROVIDER_PRIMARY_KEY, "none");
     }
 
     function setProviderSlotStatus(slot, text, isError = false) {
@@ -768,7 +795,7 @@
       const menu = document.createElement("div");
       menu.className = "ai-provider-menu";
       menu.hidden = true;
-      const ids = slot === "backup" ? ["none", ...AI_PROVIDER_ORDER] : [...AI_PROVIDER_ORDER];
+      const ids = ["none", ...AI_PROVIDER_ORDER];
       ids.forEach((id) => {
         const button = document.createElement("button");
         button.type = "button";
@@ -820,7 +847,7 @@
       if (selectedId === "none") {
         const note = document.createElement("p");
         note.className = "ai-provider-note";
-        note.textContent = t("ai_provider_none");
+        note.textContent = t(slot === "backup" ? "ai_provider_backup_none_hint" : "ai_provider_none_hint");
         card.appendChild(note);
         return card;
       }
@@ -828,6 +855,12 @@
       const config = readAiProviderConfig(selectedId) || { key: "", model: "", baseUrl: "" };
       const fields = document.createElement("div");
       fields.className = "ai-provider-fields";
+      if (!aiProviderHasKey(config)) {
+        const missing = document.createElement("p");
+        missing.className = "ai-provider-note is-warning";
+        missing.textContent = t("ai_provider_missing_key");
+        fields.appendChild(missing);
+      }
 
       const keyLabel = document.createElement("label");
       keyLabel.className = "ai-provider-field";
@@ -1056,6 +1089,8 @@
           const id = providerSlotId("backup");
           if (id !== "none") {
             saveProviderSlot("primary", id);
+            // A provider cannot be its own backup: keep the route honest.
+            if (getBackupProviderId() === id) saveProviderSlot("backup", "none");
             renderAiProviderSettings();
             showToast(t("ai_provider_saved"), "success");
           }

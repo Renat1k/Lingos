@@ -31,13 +31,13 @@
     const CLOUD_TABLE = "user_data";
     const CLOUD_DATA_COLUMNS = ["data", "payload", "state", "content", "sync_data", "user_data"];
     const CLOUD_META_KEY = "lingua_cloud_last_sync";
-    let LANGUAGE_CODES = ["en", "tr", "da"];
+    let LANGUAGE_CODES = ["en"];
     let LANGUAGE_META = {
       en: { label: "English", native: "English", flag: "EN", flagCode: "GB" },
       tr: { label: "Türkçe", native: "Türkçe", flag: "TR", flagCode: "TR" },
       da: { label: "Dansk", native: "Dansk", flag: "DA", flagCode: "DK" }
     };
-    const BUILTIN_LANGUAGE_CODES = ["en", "tr", "da"];
+    const BUILTIN_LANGUAGE_CODES = ["en"];
     const DELETED_KEY = "lingua_deleted";
     const HIDDEN_CONTENT_KEY = "lingua_hidden_content";
     const REVIEW_INTERVALS = [1, 2, 4, 7, 14];
@@ -112,7 +112,7 @@
     };
     const UI_TRANSLATIONS = {
       ru: {
-        nav_course: "Курс", nav_stories: "Истории", nav_vocabulary: "Словарь",
+        nav_course: "Уроки", nav_stories: "Истории", nav_vocabulary: "Словарь",
         login: "Войти", settings: "Настройки", close: "Закрыть",
         sync_local: "Локальный режим", sync_saving: "Сохранение...", sync_synced: "Синхронизировано",
         language: "Язык", new_course: "Новый курс", create_course: "Создать курс",
@@ -147,7 +147,7 @@
         profile_title: "Профиль", guest: "Гость", local_profile: "ЛОКАЛЬНЫЙ ПРОФИЛЬ", google_account: "GOOGLE АККАУНТ",
         sync: "Синхронизация", local_only: "Только локально", cloud_synced: "Облако синхронизировано", sign_out: "Выйти из профиля",
         google_note: "Google-вход опционален. Он сохраняет имя и фото для будущей синхронизации, но не требуется для учёбы.",
-        gemini_title: "Google Gemini API", gemini_hint: "Ключ хранится только в этом браузере и не отправляется в облако.",
+        gemini_title: "Google Gemini (необязательно)", gemini_hint: "Ключ хранится только в этом браузере и не отправляется в облако.",
         gemini_placeholder: "Вставь Gemini API Key", show: "Показать ключ", hide: "Скрыть ключ", check_key: "Проверить ключ",
         connected: "Подключен", error: "Ошибка", missing: "Ключ не указан", saved: "Ключ сохранён",
         theme_glass_hint: "По умолчанию · cyan / emerald", theme_cyber_hint: "fuchsia / violet glow", theme_hacker_hint: "консоль · #00ff66", theme_nordic_hint: "тихий slate для чтения", active_language: "Активный язык", autodetect: "автодетект включён", all: "Все", favorites: "Избранное",
@@ -167,7 +167,7 @@
         footer_note: "Deliberate practice · local-first · no tracking"
       },
       en: {
-        nav_course: "Course", nav_stories: "Stories", nav_vocabulary: "Vocabulary",
+        nav_course: "Lessons", nav_stories: "Stories", nav_vocabulary: "Vocabulary",
         login: "Sign in", settings: "Settings", close: "Close",
         sync_local: "Local mode", sync_saving: "Saving...", sync_synced: "Synced",
         language: "Language", new_course: "New course", create_course: "Create course",
@@ -202,7 +202,7 @@
         profile_title: "Profile", guest: "Guest", local_profile: "LOCAL PROFILE", google_account: "GOOGLE ACCOUNT",
         sync: "Sync", local_only: "Local only", cloud_synced: "Cloud synced", sign_out: "Sign out",
         google_note: "Google sign-in is optional. It saves your name and photo for future sync, but is not required for learning.",
-        gemini_title: "Google Gemini API", gemini_hint: "The key is stored only in this browser and is never sent to the cloud.",
+        gemini_title: "Google Gemini (valgfrit)", gemini_hint: "The key is stored only in this browser and is never sent to the cloud.",
         gemini_placeholder: "Paste Gemini API Key", show: "Show key", hide: "Hide key", check_key: "Check key",
         connected: "Connected", error: "Error", missing: "Key is missing", saved: "Key saved",
         theme_glass_hint: "Default · cyan / emerald", theme_cyber_hint: "fuchsia / violet glow", theme_hacker_hint: "console · #00ff66", theme_nordic_hint: "quiet slate for reading", active_language: "Active language", autodetect: "autodetect on", all: "All", favorites: "Favorites",
@@ -222,7 +222,7 @@
         footer_note: "Deliberate practice · local-first · no tracking"
       },
       da: {
-        nav_course: "Kursus", nav_stories: "Historier", nav_vocabulary: "Ordforråd",
+        nav_course: "Lektioner", nav_stories: "Historier", nav_vocabulary: "Ordforråd",
         login: "Log ind", settings: "Indstillinger", close: "Luk",
         sync_local: "Lokal tilstand", sync_saving: "Gemmer...", sync_synced: "Synkroniseret",
         language: "Sprog", new_course: "Nyt kursus", create_course: "Opret kursus",
@@ -257,7 +257,7 @@
         profile_title: "Profil", guest: "Gæst", local_profile: "LOKAL PROFIL", google_account: "GOOGLE-KONTO",
         sync: "Synkronisering", local_only: "Kun lokalt", cloud_synced: "Sky synkroniseret", sign_out: "Log ud",
         google_note: "Google-login er valgfrit. Det gemmer navn og foto til fremtidig synkronisering, men kræves ikke.",
-        gemini_title: "Google Gemini API", gemini_hint: "Nøglen gemmes kun i denne browser og sendes aldrig til skyen.",
+        gemini_title: "Google Gemini (isteğe bağlı)", gemini_hint: "Nøglen gemmes kun i denne browser og sendes aldrig til skyen.",
         gemini_placeholder: "Indsæt Gemini API Key", show: "Vis nøgle", hide: "Skjul nøgle", check_key: "Tjek nøgle",
         connected: "Forbundet", error: "Fejl", missing: "Nøgle mangler", saved: "Nøgle gemt",
         theme_glass_hint: "Standard · cyan / emerald", theme_cyber_hint: "fuchsia / violet glød", theme_hacker_hint: "konsol · #00ff66", theme_nordic_hint: "rolig skifer til læsning", active_language: "Aktivt sprog", autodetect: "auto-registrering", all: "Alle", favorites: "Favoritter",
@@ -277,7 +277,7 @@
         footer_note: "Deliberate practice · local-first · no tracking"
       },
       tr: {
-        nav_course: "Kurs", nav_stories: "Hikâyeler", nav_vocabulary: "Kelime Dağarcığı",
+        nav_course: "Dersler", nav_stories: "Hikâyeler", nav_vocabulary: "Kelime Dağarcığı",
         login: "Giriş yap", settings: "Ayarlar", close: "Kapat",
         sync_local: "Yerel mod", sync_saving: "Kaydediliyor...", sync_synced: "Senkronize",
         language: "Dil", new_course: "Yeni kurs", create_course: "Kurs oluştur",
@@ -312,7 +312,7 @@
         profile_title: "Profil", guest: "Misafir", local_profile: "YEREL PROFİL", google_account: "GOOGLE HESABI",
         sync: "Senkronizasyon", local_only: "Sadece yerel", cloud_synced: "Bulut senkronize", sign_out: "Çıkış yap",
         google_note: "Google girişi isteğe bağlıdır. Ad ve fotoğrafı gelecekteki senkronizasyon için saklar, öğrenmek için gerekli değildir.",
-        gemini_title: "Google Gemini API", gemini_hint: "Anahtar yalnızca bu tarayıcıda saklanır ve buluta gönderilmez.",
+        gemini_title: "Google Gemini (optional)", gemini_hint: "Anahtar yalnızca bu tarayıcıda saklanır ve buluta gönderilmez.",
         gemini_placeholder: "Gemini API Key yapıştır", show: "Anahtarı göster", hide: "Anahtarı gizle", check_key: "Anahtarı kontrol et",
         connected: "Bağlı", error: "Hata", missing: "Anahtar yok", saved: "Anahtar kaydedildi",
         theme_glass_hint: "Varsayılan · cyan / emerald", theme_cyber_hint: "fuşya / mor parıltı", theme_hacker_hint: "konsol · #00ff66", theme_nordic_hint: "okuma için sakin slate", active_language: "Aktif dil", autodetect: "otomatik algılama açık", all: "Tümü", favorites: "Favoriler",
@@ -485,7 +485,7 @@
 
     const C1_UI_TRANSLATIONS = {
       ru: {
-        course_panel_lessons: "Уроки", course_panel_tests: "Тесты",
+        course_panel_lessons: "Мои уроки", course_panel_tests: "Тесты",
         hide_item: "Спрятать", show_item: "Показать", delete_item: "Удалить",
         delete_lesson_title: "Удалить урок?", delete_lesson_message: "Урок «{name}» будет удалён из курса. Это действие нельзя отменить.",
         delete_story_title: "Удалить историю?", delete_story_message: "История «{name}» будет удалена. Это действие нельзя отменить.",
@@ -518,7 +518,7 @@
         settings_appearance_hint: "Тема и язык интерфейса"
       },
       en: {
-        course_panel_lessons: "Lessons", course_panel_tests: "Tests",
+        course_panel_lessons: "My lessons", course_panel_tests: "Tests",
         hide_item: "Hide", show_item: "Show", delete_item: "Delete",
         delete_lesson_title: "Delete lesson?", delete_lesson_message: "“{name}” will be removed from the course. This cannot be undone.",
         delete_story_title: "Delete story?", delete_story_message: "“{name}” will be deleted. This cannot be undone.",
@@ -551,7 +551,7 @@
         settings_appearance_hint: "Theme and app language"
       },
       da: {
-        course_panel_lessons: "Lektioner", course_panel_tests: "Tests",
+        course_panel_lessons: "Mine lektioner", course_panel_tests: "Tests",
         hide_item: "Skjul", show_item: "Vis", delete_item: "Slet",
         delete_lesson_title: "Slet lektion?", delete_lesson_message: "“{name}” fjernes fra kurset. Det kan ikke fortrydes.",
         delete_story_title: "Slet historie?", delete_story_message: "“{name}” slettes. Det kan ikke fortrydes.",
@@ -584,7 +584,7 @@
         settings_appearance_hint: "Tema og app-sprog"
       },
       tr: {
-        course_panel_lessons: "Dersler", course_panel_tests: "Testler",
+        course_panel_lessons: "Derslerim", course_panel_tests: "Testler",
         hide_item: "Gizle", show_item: "Göster", delete_item: "Sil",
         delete_lesson_title: "Ders silinsin mi?", delete_lesson_message: "“{name}” kurstan kaldırılacak. Bu geri alınamaz.",
         delete_story_title: "Hikâye silinsin mi?", delete_story_message: "“{name}” silinecek. Bu geri alınamaz.",
@@ -1113,8 +1113,10 @@
 
     const D5_UI_TRANSLATIONS = {
       ru: {
-        ai_provider_title: "ИИ-провайдер", ai_provider_hint: "Основной и резервный сервис для генерации и ИИ-Разбора.",
+        ai_provider_title: "ИИ-провайдер (необязательно)", ai_provider_hint: "Основной и резервный сервис для генерации и ИИ-Разбора. Без ключа приложение тоже работает: уроки, истории и словарь доступны.",
         ai_provider_primary: "Основной", ai_provider_backup: "Резервный", ai_provider_none: "Не использовать",
+        ai_provider_none_hint: "ИИ выключен. Выбери провайдера, чтобы включить ИИ-Разбор и генерацию.",
+        ai_provider_backup_none_hint: "Резерв не выбран. Если основной провайдер не ответит, просто повтори позже.",
         ai_provider_choose: "Выбери провайдера", ai_provider_key: "API-ключ", ai_provider_key_placeholder: "Вставь API-ключ",
         ai_provider_model: "Модель", ai_provider_model_placeholder: "Имя модели",
         ai_provider_base_url: "Базовый URL", ai_provider_refresh_models: "Обновить список моделей",
@@ -1150,8 +1152,10 @@
         ai_make_primary_done: "Сделано основным: {provider} · {model}."
       },
       en: {
-        ai_provider_title: "AI provider", ai_provider_hint: "Primary and backup services for generation and AI explain.",
+        ai_provider_title: "AI provider (optional)", ai_provider_hint: "Primary and backup services for generation and AI explain. Without a key the app still works: lessons, stories and vocabulary stay available.",
         ai_provider_primary: "Primary", ai_provider_backup: "Backup", ai_provider_none: "Do not use",
+        ai_provider_none_hint: "AI is off. Pick a provider to enable AI explain and generation.",
+        ai_provider_backup_none_hint: "No backup provider. If the primary one fails, just retry later.",
         ai_provider_choose: "Choose a provider", ai_provider_key: "API key", ai_provider_key_placeholder: "Paste an API key",
         ai_provider_model: "Model", ai_provider_model_placeholder: "Model name",
         ai_provider_base_url: "Base URL", ai_provider_refresh_models: "Refresh model list",
@@ -1187,8 +1191,10 @@
         ai_make_primary_done: "Made primary: {provider} · {model}."
       },
       da: {
-        ai_provider_title: "AI-udbyder", ai_provider_hint: "Primær og reserveudbyder til generering og AI-forklaring.",
+        ai_provider_title: "AI-udbyder (valgfrit)", ai_provider_hint: "Primær og reserveudbyder til generering og AI-forklaring. Uden nøgle virker appen stadig: lektioner, historier og ordforråd er tilgængelige.",
         ai_provider_primary: "Primær", ai_provider_backup: "Reserve", ai_provider_none: "Brug ikke",
+        ai_provider_none_hint: "AI er slået fra. Vælg en udbyder for at aktivere AI-forklaring og generering.",
+        ai_provider_backup_none_hint: "Ingen reserveudbyder. Hvis den primære fejler, så prøv igen senere.",
         ai_provider_choose: "Vælg en udbyder", ai_provider_key: "API-nøgle", ai_provider_key_placeholder: "Indsæt en API-nøgle",
         ai_provider_model: "Model", ai_provider_model_placeholder: "Modelnavn",
         ai_provider_base_url: "Basis-URL", ai_provider_refresh_models: "Opdater modelliste",
@@ -1224,8 +1230,10 @@
         ai_make_primary_done: "Gjort primær: {provider} · {model}."
       },
       tr: {
-        ai_provider_title: "AI sağlayıcısı", ai_provider_hint: "Üretim ve AI açıklaması için birincil ve yedek servis.",
+        ai_provider_title: "AI sağlayıcısı (isteğe bağlı)", ai_provider_hint: "Üretim ve AI açıklaması için birincil ve yedek servis. Anahtar olmadan da uygulama çalışır: dersler, hikâyeler ve sözlük kullanılabilir.",
         ai_provider_primary: "Birincil", ai_provider_backup: "Yedek", ai_provider_none: "Kullanma",
+        ai_provider_none_hint: "AI kapalı. AI açıklaması ve üretimi için bir sağlayıcı seç.",
+        ai_provider_backup_none_hint: "Yedek sağlayıcı yok. Birincil sağlayıcı yanıt vermezse daha sonra tekrar dene.",
         ai_provider_choose: "Bir sağlayıcı seç", ai_provider_key: "API anahtarı", ai_provider_key_placeholder: "API anahtarı yapıştır",
         ai_provider_model: "Model", ai_provider_model_placeholder: "Model adı",
         ai_provider_base_url: "Temel URL", ai_provider_refresh_models: "Model listesini yenile",
@@ -1809,7 +1817,7 @@
         onboarding_language: "Какой язык изучаешь?", onboarding_level: "Примерный уровень", onboarding_unknown: "Не знаю",
         onboarding_guide_title: "Как всё устроено", onboarding_guide_1: "Выбери урок на главной.", onboarding_guide_2: "Читай, слушай и отмечай слова.", onboarding_guide_3: "Повторяй слова в удобное время.",
         onboarding_next: "Дальше", onboarding_back: "Назад", onboarding_skip: "Пропустить", onboarding_start: "Начать",
-        onboarding_demo: "Открыть демо-урок", onboarding_login: "Войти, чтобы сохранить прогресс", onboarding_finish: "Готово",
+        onboarding_demo: "Начать первый урок", onboarding_login: "Войти, чтобы сохранить прогресс", onboarding_finish: "Готово",
         onboarding_saved: "Можно изменить в настройках.",
         simple_create_title: "Что хочешь изучить?", simple_create_lead: "Напиши тему простыми словами — остальное соберём сами.",
         simple_topic: "Тема", simple_topic_placeholder: "Например: заказать кофе, разговор о работе", simple_goal: "Цель", simple_level: "Уровень",
@@ -1828,7 +1836,7 @@
         onboarding_language: "Which language are you learning?", onboarding_level: "Rough level", onboarding_unknown: "Not sure",
         onboarding_guide_title: "How it works", onboarding_guide_1: "Pick a lesson on Home.", onboarding_guide_2: "Read, listen and save words.", onboarding_guide_3: "Review words whenever it suits you.",
         onboarding_next: "Next", onboarding_back: "Back", onboarding_skip: "Skip", onboarding_start: "Start",
-        onboarding_demo: "Open demo lesson", onboarding_login: "Sign in to save progress", onboarding_finish: "Done",
+        onboarding_demo: "Start first lesson", onboarding_login: "Sign in to save progress", onboarding_finish: "Done",
         onboarding_saved: "You can change this in Settings.",
         simple_create_title: "What do you want to learn?", simple_create_lead: "Describe the topic in plain words — we’ll build the lesson.",
         simple_topic: "Topic", simple_topic_placeholder: "For example: ordering coffee, talking about work", simple_goal: "Goal", simple_level: "Level",
@@ -1847,7 +1855,7 @@
         onboarding_language: "Hvilket sprog lærer du?", onboarding_level: "Omtrentligt niveau", onboarding_unknown: "Ved det ikke",
         onboarding_guide_title: "Sådan virker det", onboarding_guide_1: "Vælg en lektion på Hjem.", onboarding_guide_2: "Læs, lyt og gem ord.", onboarding_guide_3: "Gentag ord, når det passer dig.",
         onboarding_next: "Næste", onboarding_back: "Tilbage", onboarding_skip: "Spring over", onboarding_start: "Start",
-        onboarding_demo: "Åbn demolektion", onboarding_login: "Log ind for at gemme fremskridt", onboarding_finish: "Færdig",
+        onboarding_demo: "Start første lektion", onboarding_login: "Log ind for at gemme fremskridt", onboarding_finish: "Færdig",
         onboarding_saved: "Du kan ændre det i Indstillinger.",
         simple_create_title: "Hvad vil du lære?", simple_create_lead: "Beskriv emnet med enkle ord — vi bygger lektionen.",
         simple_topic: "Emne", simple_topic_placeholder: "F.eks.: bestille kaffe, tale om arbejde", simple_goal: "Mål", simple_level: "Niveau",
@@ -1866,7 +1874,7 @@
         onboarding_language: "Hangi dili öğreniyorsun?", onboarding_level: "Yaklaşık seviye", onboarding_unknown: "Bilmiyorum",
         onboarding_guide_title: "Nasıl çalışır", onboarding_guide_1: "Ana sayfada bir ders seç.", onboarding_guide_2: "Oku, dinle ve kelimeleri kaydet.", onboarding_guide_3: "Kelimeleri uygun olduğunda tekrar et.",
         onboarding_next: "İleri", onboarding_back: "Geri", onboarding_skip: "Atla", onboarding_start: "Başla",
-        onboarding_demo: "Demo dersi aç", onboarding_login: "İlerlemeyi kaydetmek için giriş yap", onboarding_finish: "Bitti",
+        onboarding_demo: "İlk derse başla", onboarding_login: "İlerlemeyi kaydetmek için giriş yap", onboarding_finish: "Bitti",
         onboarding_saved: "Ayarlardan değiştirebilirsin.",
         simple_create_title: "Neyi öğrenmek istiyorsun?", simple_create_lead: "Konuyu basit kelimelerle yaz — dersi biz oluşturalım.",
         simple_topic: "Konu", simple_topic_placeholder: "Örneğin: kahve siparişi, iş hakkında konuşma", simple_goal: "Amaç", simple_level: "Seviye",
@@ -1890,6 +1898,76 @@
       tr: { theme_light: "Açık", theme_dark: "Koyu", accent: "Vurgu", accent_blue: "Mavi", accent_emerald: "Zümrüt", sidebar_collapse: "Menüyü daralt", sidebar_expand: "Menüyü genişlet" }
     };
     Object.entries(E13_UI_TRANSLATIONS).forEach(([language, dictionary]) => {
+      Object.assign(UI_TRANSLATIONS[language], dictionary);
+    });
+
+    const E14_UI_TRANSLATIONS = {
+      ru: { reader_blocks: "Поблочно", reader_scroll: "Весь урок", reader_prev: "Назад", reader_next: "Вперёд", reader_progress: "Блок {current} из {total}", gloss_dictionary: "Словарное значение", gloss_context: "В контексте", gloss_in_vocab: "Уже в словаре", gloss_update: "Обновить контекст" },
+      en: { reader_blocks: "Block reader", reader_scroll: "Full lesson", reader_prev: "Back", reader_next: "Next", reader_progress: "Block {current} of {total}", gloss_dictionary: "Dictionary meaning", gloss_context: "In context", gloss_in_vocab: "Already in vocabulary", gloss_update: "Update context" },
+      da: { reader_blocks: "Bloklæser", reader_scroll: "Hele lektionen", reader_prev: "Tilbage", reader_next: "Næste", reader_progress: "Blok {current} af {total}", gloss_dictionary: "Ordbogsbetydning", gloss_context: "I kontekst", gloss_in_vocab: "Allerede i ordforrådet", gloss_update: "Opdater kontekst" },
+      tr: { reader_blocks: "Blok okuyucu", reader_scroll: "Tüm ders", reader_prev: "Geri", reader_next: "İleri", reader_progress: "Blok {current} / {total}", gloss_dictionary: "Sözlük anlamı", gloss_context: "Bağlamda", gloss_in_vocab: "Zaten sözlükte", gloss_update: "Bağlamı güncelle" }
+    };
+    Object.entries(E14_UI_TRANSLATIONS).forEach(([language, dictionary]) => {
+      Object.assign(UI_TRANSLATIONS[language], dictionary);
+    });
+
+    const E15_UI_TRANSLATIONS = {
+      ru: { catalog_search: "Поиск по урокам и целям", catalog_all_levels: "Все уровни", catalog_not_started: "Не начат", catalog_in_progress: "В процессе", catalog_completed: "Завершён", catalog_recommended: "Рекомендуем", catalog_no_results: "По этому запросу уроков нет", catalog_clear: "Сбросить фильтры" },
+      en: { catalog_search: "Search lessons and goals", catalog_all_levels: "All levels", catalog_not_started: "Not started", catalog_in_progress: "In progress", catalog_completed: "Completed", catalog_recommended: "Recommended", catalog_no_results: "No lessons match this filter", catalog_clear: "Clear filters" },
+      da: { catalog_search: "Søg i lektioner og mål", catalog_all_levels: "Alle niveauer", catalog_not_started: "Ikke startet", catalog_in_progress: "I gang", catalog_completed: "Fuldført", catalog_recommended: "Anbefales", catalog_no_results: "Ingen lektioner matcher filteret", catalog_clear: "Ryd filtre" },
+      tr: { catalog_search: "Ders ve hedef ara", catalog_all_levels: "Tüm seviyeler", catalog_not_started: "Başlanmadı", catalog_in_progress: "Devam ediyor", catalog_completed: "Tamamlandı", catalog_recommended: "Önerilen", catalog_no_results: "Bu filtreye uygun ders yok", catalog_clear: "Filtreleri temizle" }
+    };
+    Object.entries(E15_UI_TRANSLATIONS).forEach(([language, dictionary]) => {
+      Object.assign(UI_TRANSLATIONS[language], dictionary);
+    });
+
+    const E16_UI_TRANSLATIONS = {
+      ru: { finish_kicker: "ИТОГ УРОКА", finish_done: "Материал освоен", finish_progress: "Урок ещё не завершён", finish_done_body: "Ты прошёл практику и можешь двигаться дальше. Вернись к слабым местам через повторение.", finish_progress_body: "Пройди оставшиеся упражнения и сохрани письменный ответ — тогда результат будет честным.", finish_lesson_score: "результат урока", finish_quiz: "Тест", finish_answered: "отвечено: {n}", finish_writing: "Письмо", finish_saved: "сохранено", finish_not_saved: "не сохранено", finish_review: "На повторить", finish_review_hint: "разбери объяснения ниже", finish_no_errors: "ошибок нет", finish_not_finished: "сначала заверши тест", finish_review_title: "Что стоит перечитать", finish_next: "Следующий шаг", finish_course_done: "Каталог пройден", finish_next_action: "Следующий урок", finish_catalog_action: "К каталогу" },
+      en: { finish_kicker: "LESSON RESULT", finish_done: "Material mastered", finish_progress: "Lesson not finished yet", finish_done_body: "You completed the practice and can move on. Revisit weak spots through review.", finish_progress_body: "Finish the remaining exercises and save your writing — then the result is honest.", finish_lesson_score: "lesson score", finish_quiz: "Quiz", finish_answered: "answered: {n}", finish_writing: "Writing", finish_saved: "saved", finish_not_saved: "not saved", finish_review: "To review", finish_review_hint: "read the explanations below", finish_no_errors: "no errors", finish_not_finished: "finish the quiz first", finish_review_title: "Worth rereading", finish_next: "Next step", finish_course_done: "Catalog completed", finish_next_action: "Next lesson", finish_catalog_action: "Back to catalog" },
+      da: { finish_kicker: "LEKTIONSRESULTAT", finish_done: "Stoffet er lært", finish_progress: "Lektionen er ikke færdig", finish_done_body: "Du har gennemført øvelserne og kan gå videre. Vend tilbage til svage punkter via repetition.", finish_progress_body: "Færdiggør de sidste øvelser og gem din tekst — så er resultatet ærligt.", finish_lesson_score: "lektionsresultat", finish_quiz: "Test", finish_answered: "besvaret: {n}", finish_writing: "Skrivning", finish_saved: "gemt", finish_not_saved: "ikke gemt", finish_review: "Til repetition", finish_review_hint: "læs forklaringerne nedenfor", finish_no_errors: "ingen fejl", finish_not_finished: "færdiggør testen først", finish_review_title: "Værd at genlæse", finish_next: "Næste skridt", finish_course_done: "Kataloget er gennemført", finish_next_action: "Næste lektion", finish_catalog_action: "Til kataloget" },
+      tr: { finish_kicker: "DERS SONUCU", finish_done: "Konu öğrenildi", finish_progress: "Ders henüz tamamlanmadı", finish_done_body: "Alıştırmaları tamamladın ve devam edebilirsin. Zayıf noktalara tekrarla dön.", finish_progress_body: "Kalan alıştırmaları bitir ve yazını kaydet — o zaman sonuç dürüst olur.", finish_lesson_score: "ders sonucu", finish_quiz: "Test", finish_answered: "cevaplanan: {n}", finish_writing: "Yazma", finish_saved: "kaydedildi", finish_not_saved: "kaydedilmedi", finish_review: "Tekrar edilecek", finish_review_hint: "aşağıdaki açıklamaları oku", finish_no_errors: "hata yok", finish_not_finished: "önce testi bitir", finish_review_title: "Tekrar okumaya değer", finish_next: "Sonraki adım", finish_course_done: "Katalog tamamlandı", finish_next_action: "Sonraki ders", finish_catalog_action: "Kataloğa dön" }
+    };
+    Object.entries(E16_UI_TRANSLATIONS).forEach(([language, dictionary]) => {
+      Object.assign(UI_TRANSLATIONS[language], dictionary);
+    });
+
+    const E17_UI_TRANSLATIONS = {
+      ru: { home_lessons_count: "уроков", home_stories_count: "истории", home_words_count: "слово" },
+      en: { home_lessons_count: "lessons", home_stories_count: "stories", home_words_count: "word" },
+      da: { home_lessons_count: "lektioner", home_stories_count: "historier", home_words_count: "ord" },
+      tr: { home_lessons_count: "ders", home_stories_count: "hikâye", home_words_count: "kelime" }
+    };
+    Object.entries(E17_UI_TRANSLATIONS).forEach(([language, dictionary]) => {
+      Object.assign(UI_TRANSLATIONS[language], dictionary);
+    });
+
+    const E18_UI_TRANSLATIONS = {
+      ru: { market_back: "Назад к урокам", market_course: "Курс", market_kicker: "КАТАЛОГ УРОКОВ", market_title: "Каталог уроков", market_subtitle: "Готовые уроки, которые можно добавить в курс. В курсе остаются только твои уроки, а язык урока должен совпадать с языком курса.", market_open: "Открыть", market_add: "Добавить в курс", market_switch_course: "Переключить курс", market_wrong_language: "Нужен курс с этим языком", market_in_course: "Уже в курсе", market_not_in_course: "Не в курсе", market_added: "Урок добавлен в курс", market_already_added: "Этот урок уже есть в курсе" },
+      en: { market_back: "Back to lessons", market_course: "Course", market_kicker: "LESSON CATALOG", market_title: "Lesson catalog", market_subtitle: "Ready-made lessons you can add to a course. The course keeps only your lessons, and the lesson language must match the course language.", market_open: "Open", market_add: "Add to course", market_switch_course: "Switch course", market_wrong_language: "Needs a course in this language", market_in_course: "Already in course", market_not_in_course: "Not in course", market_added: "Lesson added to course", market_already_added: "This lesson is already in the course" },
+      da: { market_back: "Tilbage til lektioner", market_course: "Kursus", market_kicker: "LEKTIONSKATALOG", market_title: "Lektionskatalog", market_subtitle: "Færdige lektioner, som du kan føje til et kursus. Kurset beholder kun dine lektioner, og lektionssproget skal matche kursussproget.", market_open: "Åbn", market_add: "Føj til kursus", market_switch_course: "Skift kursus", market_wrong_language: "Kræver et kursus på dette sprog", market_in_course: "Allerede i kurset", market_not_in_course: "Ikke i kurset", market_added: "Lektion føjet til kurset", market_already_added: "Denne lektion findes allerede i kurset" },
+      tr: { market_back: "Derslere dön", market_course: "Kurs", market_kicker: "DERS KATALOĞU", market_title: "Ders kataloğu", market_subtitle: "Kursa ekleyebileceğin hazır dersler. Kursta yalnızca senin derslerin kalır; ders dili ile kurs dili eşleşmelidir.", market_open: "Aç", market_add: "Kursa ekle", market_switch_course: "Kursu değiştir", market_wrong_language: "Bu dilde bir kurs gerekli", market_in_course: "Kursta", market_not_in_course: "Kursta değil", market_added: "Ders kursa eklendi", market_already_added: "Bu ders zaten kursta" }
+    };
+    Object.entries(E18_UI_TRANSLATIONS).forEach(([language, dictionary]) => {
+      Object.assign(UI_TRANSLATIONS[language], dictionary);
+    });
+
+    const E19_UI_TRANSLATIONS = {
+      ru: { vocab_new_word: "Новое слово", vocab_word_created: "Слово добавлено." },
+      en: { vocab_new_word: "New word", vocab_word_created: "Word added." },
+      da: { vocab_new_word: "Nyt ord", vocab_word_created: "Ordet er tilføjet." },
+      tr: { vocab_new_word: "Yeni kelime", vocab_word_created: "Kelime eklendi." }
+    };
+    Object.entries(E19_UI_TRANSLATIONS).forEach(([language, dictionary]) => {
+      Object.assign(UI_TRANSLATIONS[language], dictionary);
+    });
+
+    const E20_UI_TRANSLATIONS = {
+      ru: { story_new: "Новая история", story_created: "История создана.", story_required: "Нужны название и текст истории.", story_title: "Название", story_text: "Текст истории", story_save: "Сохранить историю" },
+      en: { story_new: "New story", story_created: "Story created.", story_required: "Title and story text are required.", story_title: "Title", story_text: "Story text", story_save: "Save story" },
+      da: { story_new: "Ny historie", story_created: "Historien er oprettet.", story_required: "Titel og tekst er påkrævet.", story_title: "Titel", story_text: "Historiens tekst", story_save: "Gem historie" },
+      tr: { story_new: "Yeni hikâye", story_created: "Hikâye oluşturuldu.", story_required: "Başlık ve hikâye metni gerekli.", story_title: "Başlık", story_text: "Hikâye metni", story_save: "Hikâyeyi kaydet" }
+    };
+    Object.entries(E20_UI_TRANSLATIONS).forEach(([language, dictionary]) => {
       Object.assign(UI_TRANSLATIONS[language], dictionary);
     });
 

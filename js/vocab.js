@@ -240,8 +240,7 @@
     function saveEditedWord(event) {
       event.preventDefault();
       const wordId = state.editingWordId;
-      const word = state.vocab.find((item) => Number(item.id) === Number(wordId));
-      if (!word) return;
+      const isNew = !wordId;
       const language = state.language;
       const nextWord = cleanWordForSave(wordEditorWord.value, language);
       const nextTranslation = wordEditorTranslation.value.trim();
@@ -253,6 +252,21 @@
         showToast(t("vocab_word_and_translation_required"), "error");
         return;
       }
+      const word = isNew
+        ? {
+            id: nextVocabId(),
+            word: nextWord,
+            translation: nextTranslation,
+            description: "",
+            tags: [],
+            is_favorite: false,
+            box_level: 1,
+            next_review_at: new Date().toISOString(),
+            created_at: new Date().toISOString(),
+            updated_at: new Date().toISOString()
+          }
+        : state.vocab.find((item) => Number(item.id) === Number(wordId));
+      if (!word) return;
       const key = wordKey(nextWord, language);
       word.word = nextWord;
       word.translation = nextTranslation;
@@ -265,6 +279,7 @@
         const survivor = compareVocabSurvivor(word, duplicate) <= 0 ? word : duplicate;
         const loser = survivor === word ? duplicate : word;
         mergeWordData(survivor, loser);
+        if (isNew && survivor === word) state.vocab.push(word);
         const cleanedSurvivor = cleanWordForSave(survivor.word, language);
         if (cleanedSurvivor) survivor.word = cleanedSurvivor;
         survivor.updated_at = new Date().toISOString();
@@ -278,12 +293,13 @@
         showToast(t("vocab_merged"), "success");
         return;
       }
+      if (isNew) state.vocab.push(word);
       saveVocabulary();
       if (wordEditorModal.open) wordEditorModal.close();
       renderVocabTagChips();
       renderVocabResults();
       updateVocabStats();
-      showToast(t("vocab_word_updated"), "success");
+      showToast(t(isNew ? "vocab_word_created" : "vocab_word_updated"), "success");
     }
 
     let duplicateGroupsCache = [];
@@ -589,8 +605,6 @@
       if (!word) return;
       const text = cleanSpeechWord(word.word);
       button.classList.toggle("is-playing", Boolean(playing));
-      const wordElement = button.closest(".vocab-item")?.querySelector(".vocab-word");
-      wordElement?.classList.toggle("speaking-word-active", Boolean(playing));
       button.setAttribute("aria-pressed", String(Boolean(playing)));
       button.setAttribute("aria-label", t(playing ? "vocab_speak_stop" : "vocab_speak_word", { word: text }));
     }
@@ -858,11 +872,29 @@
       wordEditorDescription.value = word.description;
       wordEditorTags.value = word.tags.join(", ");
       wordEditorFavorite.checked = Boolean(word.is_favorite);
+      if (wordEditorDelete) wordEditorDelete.hidden = false;
       if (!wordEditorModal.open) {
         if (typeof wordEditorModal.showModal === "function") wordEditorModal.showModal();
         else wordEditorModal.setAttribute("open", "");
       }
       window.setTimeout(() => wordEditorTranslation.focus(), 80);
+    }
+
+    function openNewWordEditor() {
+      state.lastFocus = document.activeElement;
+      state.editingWordId = 0;
+      if (wordEditorTitle) wordEditorTitle.textContent = t("vocab_new_word");
+      if (wordEditorWord) wordEditorWord.value = "";
+      if (wordEditorTranslation) wordEditorTranslation.value = "";
+      if (wordEditorDescription) wordEditorDescription.value = "";
+      if (wordEditorTags) wordEditorTags.value = "";
+      if (wordEditorFavorite) wordEditorFavorite.checked = false;
+      if (wordEditorDelete) wordEditorDelete.hidden = true;
+      if (!wordEditorModal.open) {
+        if (typeof wordEditorModal.showModal === "function") wordEditorModal.showModal();
+        else wordEditorModal.setAttribute("open", "");
+      }
+      window.setTimeout(() => wordEditorWord?.focus({ preventScroll: true }), 80);
     }
 
     function toggleVocabFavorite(wordId) {
@@ -937,7 +969,8 @@
               <p class="dashboard-subtitle">${escapeHtml(t("vocab_subtitle", { lang: languageLabel(currentLanguage()) }))}</p>
               <p class="review-due-badge" id="reviewDueBadge">${escapeHtml(t("review_due", { n: getDueReviewCount() }))}</p>
               <div class="dashboard-actions">
-                <button class="btn btn-primary" type="button" data-open-review>${escapeHtml(t("review_button"))}</button>
+                <button class="btn btn-primary" type="button" data-add-word>${icon("plus")} ${escapeHtml(t("vocab_new_word"))}</button>
+                <button class="btn btn-secondary" type="button" data-open-review>${escapeHtml(t("review_button"))}</button>
                 <button class="btn btn-secondary" type="button" data-open-import>${icon("upload")} ${escapeHtml(t("import_json"))}</button>
                 <button class="btn btn-quiet" type="button" data-export-vocab>${icon("download")} ${escapeHtml(t("download_vocab"))}</button>
               </div>
@@ -1010,7 +1043,7 @@
               <span>${escapeHtml(t("starred"))}</span>
             </div>
             <div class="vocab-grid" id="vocabList">
-              ${filtered.length ? filtered.map(renderVocabCard).join("") : `<div class="vocab-empty">${escapeHtml(t("empty_vocab", { lang: languageLabel(currentLanguage()) }))}<br><button class="btn btn-quiet" type="button" data-open-import>${icon("upload")} ${escapeHtml(t("import_json"))}</button></div>`}
+              ${filtered.length ? filtered.map(renderVocabCard).join("") : `<div class="vocab-empty">${escapeHtml(t("empty_vocab", { lang: languageLabel(currentLanguage()) }))}<br><button class="btn btn-primary" type="button" data-add-word>${icon("plus")} ${escapeHtml(t("vocab_new_word"))}</button><button class="btn btn-quiet" type="button" data-open-import>${icon("upload")} ${escapeHtml(t("import_json"))}</button></div>`}
             </div>
           </section>
         </section>
@@ -1180,6 +1213,11 @@
     }
 
     document.addEventListener("click", (event) => {
+      if (event.target.closest("[data-add-word]")) {
+        event.preventDefault();
+        openNewWordEditor();
+        return;
+      }
       if (event.target.closest("[data-open-review]")) {
         event.preventDefault();
         openReviewModal();
@@ -1259,9 +1297,6 @@
       }
     });
 
-    document.getElementById("reviewModal")?.addEventListener("click", (event) => {
-      if (event.target.id === "reviewModal") closeReviewModal();
-    });
 
     document.addEventListener("click", (event) => {
       if (event.target.closest("[data-check-vocab]")) {
@@ -1310,10 +1345,45 @@
       document.getElementById("glossWord").textContent = word;
       document.getElementById("glossTranslation").textContent = translation;
       document.getElementById("glossExplanation").textContent = explanation;
-      document.getElementById("glossAdd").textContent = t("gloss_add");
+      const existing = state.vocab.find((item) => wordKey(item.word, state.language) === wordKey(word, state.language));
+      const glossStatus = document.getElementById("glossStatus");
+      if (glossStatus) {
+        glossStatus.hidden = !existing;
+        glossStatus.textContent = existing ? t("gloss_in_vocab") : "";
+      }
+      document.getElementById("glossAdd").textContent = t(existing ? "gloss_update" : "gloss_add");
       document.getElementById("glossClose").textContent = t("gloss_close");
       popover.hidden = false;
       document.getElementById("glossAdd")?.focus({ preventScroll: true });
+    }
+
+    function saveLookupWord(word, translation, context) {
+      const cleaned = cleanWordForSave(word, state.language);
+      const value = String(translation || "").trim();
+      if (!cleaned || !value) return null;
+      const now = new Date().toISOString();
+      const existing = state.vocab.find((item) => wordKey(item.word, state.language) === wordKey(cleaned, state.language));
+      if (existing) {
+        mergeWordData(existing, { word: cleaned, translation: value, description: String(context || "").trim(), tags: [], is_favorite: false });
+        existing.updated_at = now;
+        saveVocabulary();
+        showToast(t("gloss_merged"), "info");
+      } else {
+        state.vocab.push({
+          id: nextVocabId(), word: cleaned, translation: value,
+          description: String(context || "").trim(), tags: [], is_favorite: false,
+          box_level: 1, next_review_at: "", example: "",
+          created_at: now, updated_at: now
+        });
+        saveVocabulary();
+        showToast(t("gloss_added"), "success");
+      }
+      if (state.view === "vocabulary") {
+        renderVocabTagChips();
+        renderVocabResults();
+        updateVocabStats();
+      }
+      return existing ? "updated" : "added";
     }
 
     function addGlossWordToVocabulary() {

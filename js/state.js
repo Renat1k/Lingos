@@ -276,7 +276,10 @@
           ? lesson.content_blocks
           : [];
       if (!blocks.length) return null;
-      return { ...lesson, blocks };
+      const base = { ...lesson, blocks };
+      return typeof window.LinguaContent?.normalizeLesson === "function"
+        ? window.LinguaContent.normalizeLesson(base)
+        : base;
     }
 
     function loadCustomLanguages() {
@@ -285,6 +288,7 @@
         .filter((item) => item && typeof item.code === "string" && item.code.trim())
         .map((item) => ({
           code: String(item.code).trim(),
+          lang: String(item.lang || "").trim(),
           label: String(item.label || item.name || item.code).trim(),
           native: String(item.native || item.label || item.name || item.code).trim(),
           flag: String(item.flag || "🌐").trim(),
@@ -300,7 +304,19 @@
       const packs = {};
       const customLanguages = loadCustomLanguages();
       const rootLanguages = rootData?.languages && typeof rootData.languages === "object" ? rootData.languages : {};
-      const codes = [...new Set(["en", "tr", "da", ...Object.keys(rootLanguages), ...customLanguages.map((item) => item.code)])];
+      const retired = new Set(["tr", "da"]);
+      const hasRetiredUserData = (code) => {
+        return ["vocab", "imported_lessons", "imported_stories", "stories"].some((suffix) => {
+          const value = readJSON(`lingua_${code}_${suffix}`, []);
+          return Array.isArray(value) && value.length > 0;
+        });
+      };
+      // Türkçe is no longer a bundled base course: its stored data is kept, but the
+      // course is not listed again until the user creates one manually from the flag picker.
+      const preservedRetired = ["da"].filter((code) => customLanguages.some((item) => item.code === code) || hasRetiredUserData(code));
+      const usableCustom = customLanguages.filter((item) => !retired.has(item.code));
+      const rootCodes = Object.keys(rootLanguages).filter((code) => !retired.has(code));
+      const codes = [...new Set(["en", ...rootCodes, ...usableCustom.map((item) => item.code), ...preservedRetired])];
 
       codes.forEach((code) => {
         const custom = customLanguages.find((item) => item.code === code);
@@ -319,6 +335,7 @@
         packs[code] = {
           ...source,
           code,
+          lang: String(source.lang || custom?.lang || "").trim(),
           label,
           native,
           flag,

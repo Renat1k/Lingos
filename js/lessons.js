@@ -135,10 +135,74 @@
     let showHiddenLessons = false;
     let coursePanel = "lessons";
     let errorQuizState = null;
+    let lessonLevelFilter = "all";
+    let lessonSearchQuery = "";
 
     function getVisibleLessons() {
       return applyHiddenFlags("lesson", state.lessons.filter((lesson) => !isContentDeleted("lesson", lesson.id, lesson.updated_at)))
+        .filter((lesson) => lesson.catalog_visible !== false)
+        // Catalog-only lessons live in the lesson catalog until the user adds them
+        // to the course; then they become ordinary, editable lessons.
+        .filter((lesson) => !lesson.catalog_only)
         .filter((lesson) => showHiddenLessons || !lesson.is_hidden);
+    }
+
+    function lessonCefr(lesson) {
+      const source = `${lesson?.cefr || ""} ${lesson?.level || ""}`.toUpperCase();
+      return (source.match(/\b(A1|A2|B1|B2|C1|C2)\b/) || [])[1] || "B1";
+    }
+
+    function lessonStatus(metrics) {
+      if (metrics.percent >= 100) return { key: "catalog_completed", className: "is-complete" };
+      if (metrics.percent > 0) return { key: "catalog_in_progress", className: "is-progress" };
+      return { key: "catalog_not_started", className: "is-new" };
+    }
+
+    function catalogCards(stats) {
+      const query = lessonSearchQuery.trim().toLocaleLowerCase();
+      return stats.cards.filter(({ lesson }) => {
+        if (lessonLevelFilter !== "all" && lessonCefr(lesson) !== lessonLevelFilter) return false;
+        if (!query) return true;
+        return [lesson.title, lesson.subtitle, lesson.description, ...(lesson.goals || []), ...(lesson.prerequisites || [])]
+          .join(" ").toLocaleLowerCase().includes(query);
+      });
+    }
+
+    function renderCatalogControls(stats) {
+      const levels = ["all", "A1", "A2", "B1", "B2", "C1"];
+      return `
+        <div class="lesson-catalog-controls">
+          <label class="catalog-search">
+            <span class="sr-only">${escapeHtml(t("catalog_search"))}</span>
+            <input type="search" data-lesson-search value="${escapeHtml(lessonSearchQuery)}" placeholder="${escapeHtml(t("catalog_search"))}" autocomplete="off" />
+          </label>
+          <div class="catalog-levels" role="group" aria-label="${escapeHtml(t("level"))}">
+            ${levels.map((level) => `<button class="catalog-level${lessonLevelFilter === level ? " is-active" : ""}" type="button" data-lesson-level="${level}" aria-pressed="${lessonLevelFilter === level}">${level === "all" ? escapeHtml(t("catalog_all_levels")) : level}</button>`).join("")}
+          </div>
+          <span class="catalog-result-count" aria-live="polite">${catalogCards(stats).length} / ${stats.cards.length}</span>
+          <button class="catalog-clear" type="button" data-clear-catalog title="${escapeHtml(t("catalog_clear"))}" aria-label="${escapeHtml(t("catalog_clear"))}">×</button>
+        </div>`;
+    }
+
+    function refreshCatalogGrid() {
+      if (state.view !== "dashboard") return;
+      const stats = getCourseStats();
+      const cards = catalogCards(stats);
+      const grid = document.querySelector(".lesson-grid");
+      if (!grid) return;
+      const next = stats.cards.find((item) => item.metrics.percent > 0 && item.metrics.percent < 100)
+        || stats.cards.find((item) => item.metrics.percent === 0)
+        || stats.cards[0];
+      grid.innerHTML = cards.length
+        ? cards.map((item, index) => renderLessonCard(item, index, next?.lesson.id)).join("")
+        : `<div class="dashboard-empty catalog-empty"><strong>${escapeHtml(t("catalog_no_results"))}</strong><br><button class="btn btn-quiet" type="button" data-clear-catalog>${escapeHtml(t("catalog_clear"))}</button></div>`;
+      document.querySelectorAll("[data-lesson-level]").forEach((button) => {
+        const active = button.dataset.lessonLevel === lessonLevelFilter;
+        button.classList.toggle("is-active", active);
+        button.setAttribute("aria-pressed", String(active));
+      });
+      const count = document.querySelector(".catalog-result-count");
+      if (count) count.textContent = `${cards.length} / ${stats.cards.length}`;
     }
 
     function getHiddenLessonCount() {
@@ -200,6 +264,31 @@
       });
       focusLessonAction(`[data-hide-lesson="${Number(lessonId)}"]`);
     }
+
+    document.addEventListener("input", (event) => {
+      if (!event.target.matches("[data-lesson-search]")) return;
+      lessonSearchQuery = event.target.value || "";
+      refreshCatalogGrid();
+    });
+
+    document.addEventListener("click", (event) => {
+      const levelButton = event.target.closest("[data-lesson-level]");
+      if (levelButton) {
+        event.preventDefault();
+        lessonLevelFilter = levelButton.dataset.lessonLevel || "all";
+        refreshCatalogGrid();
+        return;
+      }
+      if (event.target.closest("[data-clear-catalog]")) {
+        event.preventDefault();
+        lessonLevelFilter = "all";
+        lessonSearchQuery = "";
+        const input = document.querySelector("[data-lesson-search]");
+        if (input) input.value = "";
+        refreshCatalogGrid();
+        return;
+      }
+    });
 
     document.addEventListener("click", (event) => {
       const deleteButton = event.target.closest("[data-delete-lesson]");
@@ -554,22 +643,29 @@
       toggle.setAttribute("aria-expanded", String(open));
     }
 
-    function renderLessonCard(item, index) {      const { lesson, metrics } = item;
+    function renderLessonCard(item, index, recommendedId) {
+      const { lesson, metrics } = item;
       const blocks = getLessonBlocks(lesson);
       const tags = [...new Set(blocks.map((block) => (TYPE_META[block.type] || {}).tag).filter(Boolean))];
       const launchLabel = metrics.percent > 0 ? t("continue_learning") : t("lesson_start");
+      const status = lessonStatus(metrics);
+      const recommended = Number(recommendedId) === Number(lesson.id);
+      const goals = Array.isArray(lesson.goals) ? lesson.goals.slice(0, 2) : [];
       return `
-        <article class="dash-lesson reveal" data-lesson-id="${Number(lesson.id)}" style="--i:${index}" aria-labelledby="dashboard-lesson-${lesson.id}">
+        <article class="dash-lesson reveal${recommended ? " is-recommended" : ""}" data-lesson-id="${Number(lesson.id)}" style="--i:${index}" aria-labelledby="dashboard-lesson-${lesson.id}">
           <div class="lesson-card-top">
             <span class="lesson-module">${escapeHtml(lesson.module || `MODULE ${pad(index + 1)}`)}</span>
             <div class="lesson-badges">
-              ${lesson.badge ? `<span class="lesson-badge">${escapeHtml(lesson.badge)}</span>` : ""}
+              ${recommended ? `<span class="lesson-badge is-recommended">${escapeHtml(t("catalog_recommended"))}</span>` : ""}
+              ${lesson.badge && String(lesson.badge) !== String(lesson.cefr || lesson.level) ? `<span class="lesson-badge">${escapeHtml(lesson.badge)}</span>` : ""}
               <span class="level-badge">${escapeHtml(lesson.level || "A2–B1")}</span>
               ${lessonActionMarkup(lesson)}
             </div>
           </div>
+          <div class="lesson-status ${status.className}">${escapeHtml(t(status.key))}</div>
           <h3 id="dashboard-lesson-${lesson.id}">${escapeHtml(lesson.title || "English lesson")}</h3>
           <p class="lesson-description">${escapeHtml(lesson.subtitle || lesson.description || "")}</p>
+          ${goals.length ? `<ul class="lesson-goals">${goals.map((goal) => `<li>${escapeHtml(goal)}</li>`).join("")}</ul>` : ""}
           <div class="lesson-tags" aria-label="Типы заданий">
             ${tags.map((tag) => `<span class="lesson-tag">${tag}</span>`).join("")}
           </div>
@@ -614,6 +710,7 @@
       const next = stats.cards.find((item) => item.metrics.percent > 0 && item.metrics.percent < 100)
         || stats.cards.find((item) => item.metrics.percent === 0)
         || stats.cards[0];
+      const filteredCards = catalogCards(stats);
       const nextLabel = next && next.metrics.percent > 0 ? t("continue_learning") : t("start_first");
       const language = currentLanguage();
       const languageName = languageLabel(language);
@@ -645,6 +742,7 @@
               <div class="dashboard-actions">
                 ${next ? `<a class="btn btn-primary" href="#lesson-${Number(next.lesson.id)}">${escapeHtml(nextLabel)} ${icon("arrow-right")}</a>` : ""}
                 <button class="btn btn-secondary" type="button" data-create-lesson>${icon("plus")} ${escapeHtml(t("builder_create_lesson"))}</button>
+                <button class="btn btn-secondary" type="button" data-section-link="market">${icon("book")} ${escapeHtml(t("market_title"))}</button>
                 <button class="btn btn-secondary" type="button" data-section-link="stories">${escapeHtml(t("free_reading"))} ${icon("spark")}</button>
                 <button class="btn btn-quiet" type="button" data-open-import>${icon("upload")} ${escapeHtml(t("import_json"))}</button>
               </div>
@@ -709,8 +807,9 @@
                 ${hiddenLessonCount || showHiddenLessons ? `<button class="btn btn-quiet content-hidden-toggle" type="button" data-toggle-hidden-lessons>${showHiddenLessons ? escapeHtml(t("hidden_hide")) : escapeHtml(t("hidden_show", { n: hiddenLessonCount }))}</button>` : ""}
               </div>
             </div>
+            ${renderCatalogControls(stats)}
             <div class="lesson-grid">
-              ${stats.cards.length ? stats.cards.map(renderLessonCard).join("") : `<div class="dashboard-empty"><strong>${escapeHtml(t("no_lessons_title", { lang: languageName }))}</strong><br>${escapeHtml(hiddenLessonCount ? t("hidden_show", { n: hiddenLessonCount }) : t("no_lessons_body"))}<br>${hiddenLessonCount ? `<button class="btn btn-primary" type="button" data-toggle-hidden-lessons>${escapeHtml(t("hidden_show", { n: hiddenLessonCount }))}</button>` : `<button class="btn btn-primary" type="button" data-create-lesson>${icon("plus")} ${escapeHtml(t("builder_create_lesson"))}</button>`}<button class="btn btn-quiet" type="button" data-open-import>${icon("upload")} ${escapeHtml(t("import_json"))}</button></div>`}
+              ${filteredCards.length ? filteredCards.map((item, index) => renderLessonCard(item, index, next?.lesson.id)).join("") : `<div class="dashboard-empty catalog-empty"><strong>${escapeHtml(t("catalog_no_results"))}</strong><br><button class="btn btn-quiet" type="button" data-clear-catalog>${escapeHtml(t("catalog_clear"))}</button></div>`}
             </div>
           </section>
           ${coursePanel === "tests" ? renderTestsPanel() : ""}
@@ -958,7 +1057,7 @@
         <section class="lesson-block" id="block-${number}" data-block-index="${index}" data-block-type="theory" style="--i:${index}" aria-labelledby="block-title-${number}">
           <div class="card reveal theory-card">
             ${blockHead(block, index)}
-            <div class="terminal" role="figure" aria-label="${escapeHtml(block.terminal_label || "Грамматическое правило")}">
+            <div class="terminal${rules.length ? "" : " is-empty"}" role="figure" aria-label="${escapeHtml(block.terminal_label || "Грамматическое правило")}">
               <div class="terminal-bar">
                 <span class="traffic" aria-hidden="true"><i></i><i></i><i></i></span>
                 <span class="terminal-file">${escapeHtml(block.terminal_label || "grammar.rule")}</span>
@@ -1275,8 +1374,201 @@
       }
     }
 
+    let blockReaderState = null;
+    let blockReaderKeyboardBound = false;
+
+    function setupBlockReader() {
+      const content = document.getElementById("lesson");
+      if (!content) return;
+      const blocks = [...content.querySelectorAll(".lesson-block")];
+      const toggle = content.querySelector("[data-reader-toggle]");
+      const nav = content.querySelector("[data-reader-nav]");
+      const topPrev = content.querySelector("[data-reader-prev]");
+      const topNext = content.querySelector("[data-reader-next]");
+      const label = toggle?.querySelector("span");
+      if (!toggle || !nav || !blocks.length) return;
+      let active = false;
+      let index = 0;
+      const footerControls = blocks.map((block) => {
+        const footer = document.createElement("div");
+        footer.className = "lesson-block-footer";
+        const prev = document.createElement("button");
+        prev.type = "button";
+        prev.className = "btn btn-quiet lesson-block-prev";
+        prev.textContent = `← ${t("reader_prev")}`;
+        const progress = document.createElement("span");
+        progress.className = "lesson-reader-progress";
+        progress.setAttribute("data-reader-progress", "");
+        progress.setAttribute("aria-live", "polite");
+        const next = document.createElement("button");
+        next.type = "button";
+        next.className = "btn btn-quiet lesson-block-next";
+        next.textContent = `${t("reader_next")} →`;
+        footer.append(prev, progress, next);
+        block.append(footer);
+        return { prev, progress, next };
+      });
+      const progressNodes = [...content.querySelectorAll("[data-reader-progress]")];
+      const paint = () => {
+        document.body.classList.toggle("block-reader", active);
+        toggle.setAttribute("aria-pressed", String(active));
+        toggle.classList.toggle("is-active", active);
+        if (label) label.textContent = t(active ? "reader_scroll" : "reader_blocks");
+        nav.hidden = !active;
+        blocks.forEach((block, blockIndex) => block.classList.toggle("is-reader-current", active && blockIndex === index));
+        const progressText = t("reader_progress", { current: index + 1, total: blocks.length });
+        progressNodes.forEach((node) => { node.textContent = progressText; });
+        footerControls.forEach((controls, blockIndex) => {
+          controls.prev.disabled = blockIndex === 0;
+          controls.next.disabled = blockIndex === blocks.length - 1;
+          controls.progress.textContent = progressText;
+        });
+        if (topPrev) topPrev.disabled = index === 0;
+        if (topNext) topNext.disabled = index === blocks.length - 1;
+      };
+      const move = (delta) => {
+        if (!active) return;
+        index = Math.max(0, Math.min(blocks.length - 1, index + delta));
+        paint();
+        blocks[index].scrollIntoView({ block: "start", behavior: "smooth" });
+      };
+      toggle.addEventListener("click", () => {
+        active = !active;
+        if (active) index = Math.max(0, blocks.findIndex((block) => block.classList.contains("is-reader-current")));
+        paint();
+        if (active) blocks[index].scrollIntoView({ block: "start", behavior: "smooth" });
+        else window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      topPrev?.addEventListener("click", () => move(-1));
+      topNext?.addEventListener("click", () => move(1));
+      footerControls.forEach((controls) => {
+        controls.prev.addEventListener("click", () => move(-1));
+        controls.next.addEventListener("click", () => move(1));
+      });
+      let touchStartX = null;
+      content.addEventListener("touchstart", (event) => {
+        if (!active || event.target.closest("input, textarea, select, button, a")) return;
+        touchStartX = event.touches?.[0]?.clientX ?? null;
+      }, { passive: true });
+      content.addEventListener("touchend", (event) => {
+        if (!active || touchStartX === null) return;
+        const endX = event.changedTouches?.[0]?.clientX ?? touchStartX;
+        if (Math.abs(endX - touchStartX) > 55) move(endX < touchStartX ? 1 : -1);
+        touchStartX = null;
+      }, { passive: true });
+      blockReaderState = {
+        active: () => active && document.body.classList.contains("block-reader") && state.view === "lesson",
+        move
+      };
+      paint();
+    }
+
+    if (!blockReaderKeyboardBound) {
+      document.addEventListener("keydown", (event) => {
+        if (!blockReaderState?.active()) return;
+        if (document.querySelector("dialog[open]")) return;
+        if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+        if (event.target.closest?.("input, textarea, select, [contenteditable='true']")) return;
+        if (event.key === "ArrowLeft" || event.code === "KeyA") {
+          event.preventDefault();
+          blockReaderState.move(-1);
+        } else if (event.key === "ArrowRight" || event.code === "KeyD") {
+          event.preventDefault();
+          blockReaderState.move(1);
+        }
+      });
+      blockReaderKeyboardBound = true;
+    }
+
+
+    function lessonQuizSnapshot(lesson) {
+      const blocks = getLessonBlocks(lesson);
+      let answered = 0, correct = 0, total = 0;
+      const wrong = [];
+      blocks.forEach((block, blockIndex) => {
+        if (block.type !== "quiz") return;
+        const questions = Array.isArray(block.questions) ? block.questions : [];
+        total += questions.length;
+        const result = readJSON(getQuizKey(lesson.id, blockIndex), null);
+        const answers = result?.answers && typeof result.answers === "object" ? result.answers : {};
+        questions.forEach((question, index) => {
+          if (!Object.prototype.hasOwnProperty.call(answers, index)) return;
+          answered += 1;
+          if (Number(answers[index]) === Number(question.correct)) correct += 1;
+          else wrong.push({ question: question.question || "", explanation: question.explanation || "" });
+        });
+      });
+      return { answered, correct, total, wrong };
+    }
+
+    function nextCatalogLesson(lesson) {
+      const lessons = getVisibleLessons();
+      const index = lessons.findIndex((item) => Number(item.id) === Number(lesson.id));
+      return index >= 0 ? lessons[index + 1] || null : null;
+    }
+
+    function renderLessonFinish(lesson) {
+      const metrics = getLessonMetrics(lesson);
+      const quiz = lessonQuizSnapshot(lesson);
+      const writingIndex = getLessonBlocks(lesson).findIndex((block) => block.type === "practice_write");
+      const writing = writingIndex >= 0 ? readJSON(getWritingKey(lesson.id, writingIndex), null) : null;
+      const next = nextCatalogLesson(lesson);
+      const complete = metrics.percent >= 100;
+      const writingWords = writing?.text ? String(writing.text).trim().split(/\s+/).filter(Boolean).length : 0;
+      const wrong = quiz.wrong.slice(0, 2);
+      return `
+        <section class="lesson-finish" data-lesson-finish aria-labelledby="lesson-finish-title">
+          <div class="finish-kicker">${escapeHtml(t("finish_kicker"))}</div>
+          <div class="finish-head">
+            <div>
+              <h2 id="lesson-finish-title">${escapeHtml(complete ? t("finish_done") : t("finish_progress"))}</h2>
+              <p>${escapeHtml(complete ? t("finish_done_body") : t("finish_progress_body"))}</p>
+            </div>
+            <div class="finish-score" aria-label="${escapeHtml(t("finish_progress"))}"><strong>${metrics.percent}%</strong><span>${escapeHtml(t("finish_lesson_score"))}</span></div>
+          </div>
+          <div class="finish-grid">
+            <div class="finish-metric">
+              <span>${escapeHtml(t("finish_quiz"))}</span>
+              <strong>${quiz.correct} / ${quiz.total}</strong>
+              <small>${escapeHtml(t("finish_answered", { n: quiz.answered }))}</small>
+            </div>
+            <div class="finish-metric">
+              <span>${escapeHtml(t("finish_writing"))}</span>
+              <strong>${writingWords ? `${writingWords} ${escapeHtml(t("words"))}` : "—"}</strong>
+              <small>${escapeHtml(writingWords ? t("finish_saved") : t("finish_not_saved"))}</small>
+            </div>
+            <div class="finish-metric">
+              <span>${escapeHtml(t("finish_review"))}</span>
+              <strong>${wrong.length ? `${quiz.wrong.length}` : quiz.total && quiz.answered >= quiz.total ? "0" : "—"}</strong>
+              <small>${escapeHtml(wrong.length ? t("finish_review_hint") : quiz.answered >= quiz.total ? t("finish_no_errors") : t("finish_not_finished"))}</small>
+            </div>
+          </div>
+          ${wrong.length ? `<div class="finish-review"><strong>${escapeHtml(t("finish_review_title"))}</strong>${wrong.map((item) => `<p><b>${escapeHtml(item.question)}</b> ${escapeHtml(item.explanation)}</p>`).join("")}</div>` : ""}
+          <div class="finish-next">
+            <div>
+              <span>${escapeHtml(t("finish_next"))}</span>
+              <strong>${escapeHtml(next?.title || t("finish_course_done"))}</strong>
+            </div>
+            <a class="btn btn-primary" href="${next ? `#lesson-${Number(next.id)}` : "#dashboard"}">${escapeHtml(next ? t("finish_next_action") : t("finish_catalog_action"))} ${icon("arrow-right")}</a>
+          </div>
+        </section>`;
+    }
+
+    function updateLessonFinish(lesson = state.lesson) {
+      if (!lesson || state.view !== "lesson") return;
+      const host = document.querySelector("[data-lesson-finish]");
+      if (!host) return;
+      host.outerHTML = renderLessonFinish(lesson);
+    }
+
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest("[data-quiz-option], [data-quiz-reset], [data-save]")) return;
+      window.setTimeout(() => updateLessonFinish(), 0);
+    });
+
     function renderLesson(lesson) {
       stopSpeech();
+      document.body.classList.remove("block-reader");
       if (typeof state.scrollCleanup === "function") {
         state.scrollCleanup();
         state.scrollCleanup = null;
@@ -1303,7 +1595,22 @@
           <div class="lesson-layout">
             ${renderToc(lesson, blocks)}
             <article class="lesson-content" id="lesson" aria-label="${escapeHtml(lesson.title || "Урок")}">
+              <div class="lesson-reader-bar">
+                <button class="btn btn-secondary" type="button" data-reader-toggle aria-pressed="false">
+                  ${icon("book")}<span>${escapeHtml(t("reader_blocks"))}</span>
+                </button>
+                <div class="lesson-reader-nav" data-reader-nav hidden>
+                  <button class="btn btn-quiet" type="button" data-reader-prev aria-label="${escapeHtml(t("reader_prev"))}">
+                    ${icon("arrow-left")}<span>${escapeHtml(t("reader_prev"))}</span>
+                  </button>
+                  <span class="lesson-reader-progress" data-reader-progress aria-live="polite"></span>
+                  <button class="btn btn-quiet" type="button" data-reader-next aria-label="${escapeHtml(t("reader_next"))}">
+                    <span>${escapeHtml(t("reader_next"))}</span>${icon("arrow-right")}
+                  </button>
+                </div>
+              </div>
               ${blocks.map((block, index) => renderBlock(block, index, lesson)).join("")}
+              ${renderLessonFinish(lesson)}
             </article>
           </div>
         </div>
@@ -1326,10 +1633,12 @@
       enhanceVocabulary();
       initWriters(lesson);
       initQuizzes(lesson);
+      setupBlockReader();
       state.scrollCleanup = setupScrollTracking();
       scrollToTopInstant();
-      const resumeBlock = Number(window.sessionStorage.getItem("lingua_resume_block"));
-      if (Number.isFinite(resumeBlock) && resumeBlock >= 0) {
+      const storedResume = window.sessionStorage.getItem("lingua_resume_block");
+      const resumeBlock = Number(storedResume);
+      if (storedResume !== null && Number.isFinite(resumeBlock) && resumeBlock >= 0) {
         window.sessionStorage.removeItem("lingua_resume_block");
         window.setTimeout(() => {
           document.getElementById(`block-${resumeBlock + 1}`)?.scrollIntoView({ block: "start", behavior: "auto" });
@@ -1846,6 +2155,11 @@
             <span class="home-kicker">${escapeHtml(t("nav_home"))}</span>
             <h1 id="homeTitle">${escapeHtml(homeGreeting())}</h1>
             <p>${escapeHtml(primary ? t("home_continue_hint") : t("home_start_body"))}</p>
+            <div class="home-overview" aria-label="${escapeHtml(t("nav_home"))}">
+              <span><strong>${stats.cards.length}</strong>${escapeHtml(t("home_lessons_count"))}</span>
+              <span><strong>${stories.total}</strong>${escapeHtml(t("home_stories_count"))}</span>
+              ${state.vocab.length ? `<span><strong>${state.vocab.length}</strong>${escapeHtml(t("home_words_count"))}</span>` : ""}
+            </div>
           </header>
 
           ${primary ? `

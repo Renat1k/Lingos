@@ -1868,8 +1868,13 @@
       const create = event.target.closest("[data-create-lesson]");
       if (create) {
         event.preventDefault();
-        if (state.settings?.mode !== "advanced" && typeof openSimpleLessonModal === "function") openSimpleLessonModal();
-        else openLessonCreateModal();
+        openLessonCreateModal();
+        return;
+      }
+      if (event.target.closest("[data-create-market]")) {
+        event.preventDefault();
+        closeLessonCreateModal();
+        window.location.hash = "#market";
         return;
       }
       if (event.target.closest("[data-create-with-ai]")) {
@@ -2067,9 +2072,6 @@
       document.body.classList.remove("builder-open", "builder-ai-open");
     });
 
-    document.getElementById("lessonCreateModal")?.addEventListener("click", (event) => {
-      if (event.target.id === "lessonCreateModal") closeLessonCreateModal();
-    });
 
     document.getElementById("builderDraftModal")?.addEventListener("click", (event) => {
       if (event.target.id === "builderDraftModal") {

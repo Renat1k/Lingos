@@ -190,7 +190,7 @@
       nodes.forEach((node) => {
         const text = node.nodeValue || "";
         const parent = node.parentElement;
-        if (!parent || parent.closest(".vocab, .gloss, .speech-word")) {
+        if (!parent || parent.closest(".gloss, .speech-word")) {
           offset += text.length;
           return;
         }
@@ -219,8 +219,26 @@
       });
     }
 
+    function clearSpeechSentenceHighlight() {
+      (speechState.sentenceWords || []).forEach((word) => word.classList.remove("speaking-sentence-active"));
+      speechState.sentenceWords = [];
+    }
+
+    function highlightSpeechSentence(start, end, token) {
+      if (!speechState.target || token !== speechState.token) return;
+      clearSpeechWordTimer();
+      clearSpeechSentenceHighlight();
+      const sentenceWords = (speechState.words || []).filter((word) => {
+        const wordStart = Number(word.dataset.speechStart);
+        return wordStart >= Number(start) && wordStart < Number(end);
+      });
+      speechState.sentenceWords = sentenceWords;
+      sentenceWords.forEach((word) => word.classList.add("speaking-sentence-active"));
+    }
+
     function highlightSpeechWord(absolute, token) {
       if (!speechState.target || token !== speechState.token) return;
+      clearSpeechSentenceHighlight();
       const words = speechState.words || [];
       let active = null;
       for (const word of words) {
@@ -246,6 +264,9 @@
     }
 
     function scheduleSpeechWordFallback(token) {
+      const coarsePointer = window.matchMedia?.("(pointer: coarse)")?.matches;
+      const mobile = coarsePointer || /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent || "");
+      if (!mobile) return;
       clearSpeechWordTimer();
       if (!speechState.active || speechState.paused || speechState.boundaryReliable) return;
       if (token !== speechState.token) return;
@@ -297,8 +318,14 @@
       speechState.queue = [];
       speechState.index = 0;
       clearSpeechWordTimer();
+      if (speechState.sentenceFallbackTimer) {
+        window.clearTimeout(speechState.sentenceFallbackTimer);
+        speechState.sentenceFallbackTimer = null;
+      }
+      clearSpeechSentenceHighlight();
       speechState.utterance = null;
       speechState.activeWord?.classList.remove("speaking-word-active");
+      clearSpeechSentenceHighlight();
       speechState.activeWord = null;
       speechState.currentWordIndex = -1;
       speechState.boundaryReliable = false;
@@ -351,6 +378,11 @@
         return;
       }
       clearSpeechWordTimer();
+      if (speechState.sentenceFallbackTimer) {
+        window.clearTimeout(speechState.sentenceFallbackTimer);
+        speechState.sentenceFallbackTimer = null;
+      }
+      clearSpeechSentenceHighlight();
       const sentence = speechState.queue[speechState.index];
       const nextSentence = speechState.queue[speechState.index + 1];
       speechState.sentenceEnd = nextSentence?.start ?? String(speechState.target?.textContent || "").length;
@@ -364,10 +396,18 @@
       }
       utterance.onstart = () => {
         highlightSpeechWord(sentence.start, token);
-        scheduleSpeechWordFallback(token);
+        const coarsePointer = window.matchMedia?.("(pointer: coarse)")?.matches;
+        const mobile = coarsePointer || /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent || "");
+        if (mobile) {
+          speechState.sentenceFallbackTimer = window.setTimeout(() => {
+            if (token !== speechState.token || !speechState.active || speechState.paused) return;
+            if (speechState.boundaryCount === 0) highlightSpeechSentence(sentence.start, speechState.sentenceEnd, token);
+          }, 650);
+        }
       };
       utterance.onboundary = (event) => {
         if (event?.name && event.name !== "word") return;
+        clearSpeechSentenceHighlight();
         speechState.boundary = Number(event?.charIndex) || 0;
         speechState.boundaryCount += 1;
         if (speechState.boundaryCount >= 2) {
@@ -498,6 +538,16 @@
     }
 
     document.addEventListener("click", (event) => {
+      if (event.target.closest("[data-create-story]")) {
+        event.preventDefault();
+        openStoryEditor();
+        return;
+      }
+      if (event.target.closest("#storyEditorClose") || event.target.closest("#storyEditorCancel")) {
+        event.preventDefault();
+        document.getElementById("storyEditorModal")?.close();
+        return;
+      }
       const button = event.target.closest("[data-speech-action]");
       if (!button) return;
       const controls = button.closest("[data-speech-controls]");
@@ -632,6 +682,48 @@
     function getStoryVocabularyCount(text) {
       const matches = String(text || "").match(/class=["']vocab["']/g);
       return matches ? matches.length : 0;
+    }
+
+    function openStoryEditor() {
+      const modal = document.getElementById("storyEditorModal");
+      if (!modal) return;
+      state.lastFocus = document.activeElement;
+      document.getElementById("storyEditorForm")?.reset();
+      const level = document.getElementById("storyEditorLevel");
+      if (level) level.value = state.settings?.level || "B1";
+      if (!modal.open) {
+        if (typeof modal.showModal === "function") modal.showModal();
+        else modal.setAttribute("open", "");
+      }
+      window.setTimeout(() => document.getElementById("storyEditorTitleInput")?.focus({ preventScroll: true }), 60);
+    }
+
+    function saveNewStory(event) {
+      event.preventDefault();
+      const title = String(document.getElementById("storyEditorTitleInput")?.value || "").trim();
+      const text = String(document.getElementById("storyEditorText")?.value || "").trim();
+      if (!title || !text) {
+        showToast(t("story_required"), "error");
+        return;
+      }
+      const level = document.getElementById("storyEditorLevel")?.value || "B1";
+      const id = (state.stories || []).reduce((max, story) => Math.max(max, Number(story.id) || 0), 0) + 1;
+      const story = {
+        id,
+        title,
+        subtitle: "",
+        level,
+        read_time: `${Math.max(1, Math.ceil(text.split(/\s+/).filter(Boolean).length / 180))} ${t("minutes")}`,
+        text: `<p>${escapeHtml(text).replace(/\n{2,}/g, "</p><p>").replace(/\n/g, "<br>")}</p>`,
+        glossary: [],
+        updated_at: new Date().toISOString()
+      };
+      state.importedStories.push(story);
+      writeJSON(importedStoriesKey(), state.importedStories);
+      state.stories = mergeById(state.languagePack?.stories || [], state.importedStories);
+      document.getElementById("storyEditorModal")?.close();
+      showToast(t("story_created"), "success");
+      renderStoriesHub();
     }
 
     function getVisibleStories() {
@@ -871,6 +963,7 @@
               <h1 class="dashboard-title" id="storiesTitle">${escapeHtml(t("stories_title_1"))}<br><span class="gradient-text">${escapeHtml(t("stories_title_2"))}</span></h1>
               <p class="dashboard-subtitle">${escapeHtml(t("stories_subtitle"))}</p>
               <div class="dashboard-actions">
+                <button class="btn btn-primary" type="button" data-create-story>${icon("plus")} ${escapeHtml(t("story_new"))}</button>
                 <button class="btn btn-secondary" type="button" data-section-link="course">← ${escapeHtml(t("nav_course"))}</button>
                 <button class="btn btn-quiet" type="button" data-open-import>${icon("upload")} ${escapeHtml(t("import_json"))}</button>
               </div>
@@ -1159,6 +1252,10 @@
       translationPos.textContent = element.dataset.pos || "слово из текста";
       translationMeaning.textContent = meaning;
       translationContext.textContent = getContextSentence(element);
+      translationPanel.dataset.lookupWord = word;
+      translationPanel.dataset.lookupTranslation = String(element.dataset.translation || "").trim();
+      translationPanel.dataset.lookupContext = translationContext.textContent;
+      updateTranslationVocabState();
       translationPanel.classList.add("is-open");
       translationPanel.setAttribute("aria-hidden", "false");
       if (window.matchMedia("(max-width: 700px)").matches) {
@@ -1177,6 +1274,36 @@
         updateVocabularyCounters();
       }
     }
+
+    function updateTranslationVocabState() {
+      const add = document.getElementById("translationAdd");
+      const status = document.getElementById("translationVocabStatus");
+      if (!add) return;
+      const word = String(translationPanel.dataset.lookupWord || "").trim();
+      const translation = String(translationPanel.dataset.lookupTranslation || "").trim();
+      const existing = word && translation
+        ? state.vocab.find((item) => wordKey(item.word, state.language) === wordKey(word, state.language))
+        : null;
+      add.disabled = !word || !translation;
+      add.classList.toggle("btn-primary", !existing);
+      add.classList.toggle("btn-quiet", Boolean(existing));
+      add.textContent = existing ? t("gloss_update") : `+ ${t("gloss_add")}`;
+      if (status) {
+        status.hidden = !existing;
+        status.textContent = existing ? `✓ ${t("gloss_in_vocab")}` : "";
+      }
+    }
+
+    function addTranslationWordToVocabulary() {
+      const word = String(translationPanel.dataset.lookupWord || "").trim();
+      const translation = String(translationPanel.dataset.lookupTranslation || "").trim();
+      const context = String(translationPanel.dataset.lookupContext || "").trim();
+      if (!word || !translation) return;
+      saveLookupWord(word, translation, context);
+      updateTranslationVocabState();
+    }
+
+    document.getElementById("translationAdd")?.addEventListener("click", addTranslationWordToVocabulary);
 
     function closeTranslation() {
       translationPanel.classList.remove("is-open");
@@ -1212,3 +1339,5 @@
 
       updateVocabularyCounters();
     }
+    document.getElementById("storyEditorForm")?.addEventListener("submit", saveNewStory);
+    document.getElementById("storyEditorModal")?.addEventListener("cancel", () => document.getElementById("storyEditorModal")?.close());

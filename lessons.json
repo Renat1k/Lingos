@@ -43,7 +43,10 @@
       "simple",
       "master"
     ],
-    "gemini_model": "gemini-1.5-flash"
+    "gemini_model": "gemini-1.5-flash",
+    "catalog_version": "1",
+    "lesson_count": 15,
+    "default_language": "en"
   },
   "default_language": "en",
   "languages": {
@@ -470,7 +473,9 @@
                 }
               ]
             }
-          ]
+          ],
+          "catalog_visible": true,
+          "catalog_only": true
         },
         {
           "id": 2,
@@ -763,7 +768,9 @@
               "save_label": "Сохранить работу",
               "restore_hint": "Черновик хранится только в этом браузере и никуда не отправляется."
             }
-          ]
+          ],
+          "catalog_visible": true,
+          "catalog_only": true
         },
         {
           "id": 3,
@@ -1036,7 +1043,9 @@
               "save_label": "Сохранить работу",
               "restore_hint": "Черновик хранится только в этом браузере и никуда не отправляется."
             }
-          ]
+          ],
+          "catalog_visible": true,
+          "catalog_only": true
         },
         {
           "id": 4,
@@ -1315,7 +1324,9 @@
               "save_label": "Сохранить работу",
               "restore_hint": "Черновик хранится только в этом браузере и никуда не отправляется."
             }
-          ]
+          ],
+          "catalog_visible": true,
+          "catalog_only": true
         },
         {
           "id": 5,
@@ -1594,7 +1605,2454 @@
               "save_label": "Сохранить работу",
               "restore_hint": "Черновик хранится только в этом браузере и никуда не отправляется."
             }
-          ]
+          ],
+          "catalog_visible": true,
+          "catalog_only": true
+        },
+        {
+          "id": 101,
+          "slug": "building-your-first-sentences",
+          "module": "A1 // CORE",
+          "level": "A1",
+          "cefr": "A1",
+          "duration": "20–30 мин",
+          "title": "Building Your First Sentences",
+          "subtitle": "Познакомься и расскажи о себе.",
+          "description": "Познакомься и расскажи о себе.",
+          "goals": [
+            "Представиться и назвать имя, город и профессию.",
+            "Использовать am/is/are в утверждении, отрицании и вопросе.",
+            "Задавать простой вопрос и давать краткий ответ."
+          ],
+          "prerequisites": [
+            "Алфавит и простые приветствия."
+          ],
+          "completion": {
+            "type": "all_blocks",
+            "min_quiz_accuracy": 0.7,
+            "require_reading": false
+          },
+          "badge": "A1",
+          "schema_version": 1,
+          "hero_check": {
+            "bad": "I have seen him yesterday.",
+            "error": "TIME_ANCHOR_CONFLICT",
+            "pointer": "yesterday → Past Simple",
+            "good": "I saw him yesterday.",
+            "result": "1 rule applied"
+          },
+          "blocks": [
+            {
+              "type": "theory",
+              "nav_label": "Теория",
+              "eyebrow": "01 · A1 FOCUS",
+              "title": "Главная идея",
+              "terminal_label": "grammar.rule",
+              "rule_lines": [],
+              "formulas": [],
+              "mistakes": [
+                {
+                  "bad": "I student.",
+                  "good": "I am a student.",
+                  "why": "Нужен be."
+                },
+                {
+                  "bad": "You is ready.",
+                  "good": "You are ready.",
+                  "why": "С you — are."
+                }
+              ],
+              "tip": "Сначала выбери местоимение, затем форму be. Краткий ответ: Yes, I am. / No, I'm not.",
+              "key_phrases": [
+                {
+                  "original": "I'm from...",
+                  "translation": "Я из...",
+                  "note": "Знакомство"
+                },
+                {
+                  "original": "Are you...?",
+                  "translation": "Ты...?",
+                  "note": "Вопрос"
+                },
+                {
+                  "original": "Nice to meet you.",
+                  "translation": "Приятно познакомиться.",
+                  "note": "Вежливость"
+                }
+              ],
+              "content": "В английском первое предложение требует be: I am a student. В вопросе be выходит вперёд: Are you from Spain? В отрицании not идёт после be: She isn't a teacher."
+            },
+            {
+              "type": "reading_heavy",
+              "nav_label": "Контекст",
+              "eyebrow": "02 · REAL LIFE",
+              "title": "В реальной ситуации",
+              "intro": "Сцена первого дня в языковой школе.",
+              "word_count_label": "90–120 слов",
+              "glossary_hint": "Нажми на слово, чтобы увидеть перевод.",
+              "text": "<p>Nora is at a language school in Manchester. It is her first day. A teacher asks, “Are you Nora?” “Yes, I am,” she says. “I am from Spain.”</p><p>Nora meets Ben. “Hi, I'm Ben. Are you a student here?” “Yes, I am. I'm a designer,” Nora says. Ben smiles. “I'm a student too. We are in the same class!”</p>",
+              "glossary": [
+                {
+                  "word": "teacher",
+                  "translation": "учитель",
+                  "explanation": "профессия"
+                },
+                {
+                  "word": "student",
+                  "translation": "студент",
+                  "explanation": "тот, кто учится"
+                },
+                {
+                  "word": "designer",
+                  "translation": "дизайнер",
+                  "explanation": "профессия"
+                },
+                {
+                  "word": "same",
+                  "translation": "тот же",
+                  "explanation": "same class — одна группа"
+                }
+              ]
+            },
+            {
+              "type": "quiz",
+              "nav_label": "Проверка",
+              "eyebrow": "03 · CHECK",
+              "title": "Проверь себя",
+              "intro": "Восемь вопросов: выбор, пропуски, порядок слов и понимание.",
+              "questions": [
+                {
+                  "question": "I ___ a student.",
+                  "options": [
+                    "am",
+                    "is",
+                    "are"
+                  ],
+                  "correct": 0,
+                  "explanation": "С I используется am."
+                },
+                {
+                  "question": "My sister ___ twelve.",
+                  "options": [
+                    "are",
+                    "is",
+                    "am"
+                  ],
+                  "correct": 1,
+                  "explanation": "My sister = she."
+                },
+                {
+                  "question": "___ you from Italy?",
+                  "options": [
+                    "Are",
+                    "Is",
+                    "Am"
+                  ],
+                  "correct": 0,
+                  "explanation": "С you — are."
+                },
+                {
+                  "question": "I ___ not tired.",
+                  "options": [
+                    "is",
+                    "am",
+                    "are"
+                  ],
+                  "correct": 1,
+                  "explanation": "I am not."
+                },
+                {
+                  "question": "“Are you a teacher?” — “Yes, I ___.”",
+                  "options": [
+                    "am",
+                    "is",
+                    "are"
+                  ],
+                  "correct": 0,
+                  "explanation": "Yes, I am."
+                },
+                {
+                  "question": "Выбери правильный порядок.",
+                  "options": [
+                    "My name is Ana.",
+                    "My name Ana is.",
+                    "Is my name Ana."
+                  ],
+                  "correct": 0,
+                  "explanation": "Подлежащее + be + имя."
+                },
+                {
+                  "question": "Выбери правильное отрицание.",
+                  "options": [
+                    "He isn't a doctor.",
+                    "He not is a doctor.",
+                    "He don't a doctor."
+                  ],
+                  "correct": 0,
+                  "explanation": "isn't = is not."
+                },
+                {
+                  "question": "They ___ my friends.",
+                  "options": [
+                    "are",
+                    "is",
+                    "am"
+                  ],
+                  "correct": 0,
+                  "explanation": "They + are."
+                }
+              ]
+            },
+            {
+              "type": "practice_write",
+              "nav_label": "Письмо",
+              "eyebrow": "04 · YOUR TURN",
+              "title": "Собственный ответ",
+              "prompt": "Напиши короткое представление для нового одноклассника: имя, город, профессия или учёба и один вопрос.",
+              "brief": "Следуй чек-листу и используй язык урока. Проверь смысл, а не только форму.",
+              "min_words": 40,
+              "max_words": 70,
+              "constraints": [
+                "По чек-листу",
+                "Язык урока",
+                "Проверь смысл"
+              ],
+              "suggestions": [
+                "In my experience ...",
+                "One example is ...",
+                "I would say ...",
+                "This matters because ..."
+              ],
+              "checklist": [
+                "Есть вступление и пример.",
+                "Есть минимум две конструкции урока.",
+                "Есть вывод или следующий шаг."
+              ],
+              "placeholder": "Start here ...",
+              "save_label": "Сохранить работу",
+              "restore_hint": "Черновик хранится в этом браузере."
+            },
+            {
+              "type": "theory",
+              "nav_label": "Итог",
+              "eyebrow": "LAST · TAKEAWAY",
+              "title": "Что забрать с собой",
+              "terminal_label": "summary.txt",
+              "rule_lines": [],
+              "formulas": [],
+              "mistakes": [],
+              "tip": "Повтори am/is/are и вопрос Are you...?",
+              "key_phrases": [
+                {
+                  "original": "I'm from...",
+                  "translation": "Я из...",
+                  "note": "Знакомство"
+                },
+                {
+                  "original": "Are you...?",
+                  "translation": "Ты...?",
+                  "note": "Вопрос"
+                },
+                {
+                  "original": "Nice to meet you.",
+                  "translation": "Приятно познакомиться.",
+                  "note": "Вежливость"
+                }
+              ],
+              "content": "Теперь у тебя есть база для знакомства: I am, you are, he/she/it is. В вопросе be выходит вперёд, а краткий ответ не требует полного предложения."
+            }
+          ],
+          "catalog_visible": true
+        },
+        {
+          "id": 102,
+          "slug": "my-everyday-life",
+          "module": "A1 // CORE",
+          "level": "A1",
+          "cefr": "A1",
+          "duration": "20–30 мин",
+          "title": "My Everyday Life",
+          "subtitle": "Расскажи о привычках и распорядке дня.",
+          "description": "Расскажи о привычках и распорядке дня.",
+          "goals": [
+            "Рассказывать о привычках и расписании.",
+            "Добавлять -s/-es в третьем лице.",
+            "Задавать вопросы с do/does и называть время."
+          ],
+          "prerequisites": [
+            "am/is/are и базовые местоимения."
+          ],
+          "completion": {
+            "type": "all_blocks",
+            "min_quiz_accuracy": 0.7,
+            "require_reading": false
+          },
+          "badge": "A1",
+          "schema_version": 1,
+          "hero_check": {
+            "bad": "I have seen him yesterday.",
+            "error": "TIME_ANCHOR_CONFLICT",
+            "pointer": "yesterday → Past Simple",
+            "good": "I saw him yesterday.",
+            "result": "1 rule applied"
+          },
+          "blocks": [
+            {
+              "type": "theory",
+              "nav_label": "Теория",
+              "eyebrow": "01 · A1 FOCUS",
+              "title": "Главная идея",
+              "terminal_label": "grammar.rule",
+              "rule_lines": [],
+              "formulas": [],
+              "mistakes": [
+                {
+                  "bad": "She work here.",
+                  "good": "She works here.",
+                  "why": "3-е лицо получает -s."
+                },
+                {
+                  "bad": "Does she works?",
+                  "good": "Does she work?",
+                  "why": "После does — V1."
+                }
+              ],
+              "tip": "Наречия частоты стоят перед основным глаголом: I usually walk. После be: I am usually tired.",
+              "key_phrases": [
+                {
+                  "original": "every morning",
+                  "translation": "каждое утро",
+                  "note": "Привычка"
+                },
+                {
+                  "original": "start at...",
+                  "translation": "начинать в...",
+                  "note": "Время"
+                },
+                {
+                  "original": "on weekdays",
+                  "translation": "по будням",
+                  "note": "Дни"
+                }
+              ],
+              "content": "Present Simple описывает привычки и факты: I drink coffee every morning. С he/she/it глагол получает -s: she drinks. В вопросах и отрицаниях появляются do/does, после does — базовая форма."
+            },
+            {
+              "type": "reading_heavy",
+              "nav_label": "Контекст",
+              "eyebrow": "02 · REAL LIFE",
+              "title": "В реальной ситуации",
+              "intro": "День работницы пекарни в Лиссабоне.",
+              "word_count_label": "90–120 слов",
+              "glossary_hint": "Нажми на слово, чтобы увидеть перевод.",
+              "text": "<p>Marta lives in Lisbon. She works in a small bakery near the river. She starts at seven and finishes at three. On weekdays she gets up early and walks to work.</p><p>At lunch she usually eats a sandwich in the park. She doesn't drink coffee after four. In the evening she studies English for thirty minutes. “A little every day is better than a lot once a week,” she says.</p>",
+              "glossary": [
+                {
+                  "word": "bakery",
+                  "translation": "пекарня",
+                  "explanation": "место работы"
+                },
+                {
+                  "word": "weekdays",
+                  "translation": "будние дни",
+                  "explanation": "пн–пт"
+                },
+                {
+                  "word": "usually",
+                  "translation": "обычно",
+                  "explanation": "частота"
+                },
+                {
+                  "word": "early",
+                  "translation": "рано",
+                  "explanation": "до обычного времени"
+                }
+              ]
+            },
+            {
+              "type": "quiz",
+              "nav_label": "Проверка",
+              "eyebrow": "03 · CHECK",
+              "title": "Проверь себя",
+              "intro": "Восемь вопросов: выбор, пропуски, порядок слов и понимание.",
+              "questions": [
+                {
+                  "question": "She ___ coffee every morning.",
+                  "options": [
+                    "drink",
+                    "drinks",
+                    "drinking"
+                  ],
+                  "correct": 1,
+                  "explanation": "She + drinks."
+                },
+                {
+                  "question": "I ___ go to work by bus.",
+                  "options": [
+                    "don't",
+                    "doesn't",
+                    "am not"
+                  ],
+                  "correct": 0,
+                  "explanation": "С I — don't."
+                },
+                {
+                  "question": "___ he play football?",
+                  "options": [
+                    "Do",
+                    "Does",
+                    "Is"
+                  ],
+                  "correct": 1,
+                  "explanation": "С he — Does."
+                },
+                {
+                  "question": "They ___ TV in the evening.",
+                  "options": [
+                    "watch",
+                    "watches",
+                    "are watch"
+                  ],
+                  "correct": 0,
+                  "explanation": "They + watch."
+                },
+                {
+                  "question": "My brother ___ like tea.",
+                  "options": [
+                    "don't",
+                    "doesn't",
+                    "isn't"
+                  ],
+                  "correct": 1,
+                  "explanation": "He → doesn't."
+                },
+                {
+                  "question": "Выбери правильное предложение.",
+                  "options": [
+                    "He goes to school at eight.",
+                    "He go to school at eight.",
+                    "He going to school at eight."
+                  ],
+                  "correct": 0,
+                  "explanation": "He + goes."
+                },
+                {
+                  "question": "What time ___ you start work?",
+                  "options": [
+                    "do",
+                    "does",
+                    "are"
+                  ],
+                  "correct": 0,
+                  "explanation": "С you — do."
+                },
+                {
+                  "question": "Mina ___ at home.",
+                  "options": [
+                    "studies",
+                    "study",
+                    "studys"
+                  ],
+                  "correct": 0,
+                  "explanation": "study → studies."
+                }
+              ]
+            },
+            {
+              "type": "practice_write",
+              "nav_label": "Письмо",
+              "eyebrow": "04 · YOUR TURN",
+              "title": "Собственный ответ",
+              "prompt": "Опиши свой обычный день: пять действий, два слова времени и одно отрицание.",
+              "brief": "Следуй чек-листу и используй язык урока. Проверь смысл, а не только форму.",
+              "min_words": 40,
+              "max_words": 70,
+              "constraints": [
+                "По чек-листу",
+                "Язык урока",
+                "Проверь смысл"
+              ],
+              "suggestions": [
+                "In my experience ...",
+                "One example is ...",
+                "I would say ...",
+                "This matters because ..."
+              ],
+              "checklist": [
+                "Есть вступление и пример.",
+                "Есть минимум две конструкции урока.",
+                "Есть вывод или следующий шаг."
+              ],
+              "placeholder": "Start here ...",
+              "save_label": "Сохранить работу",
+              "restore_hint": "Черновик хранится в этом браузере."
+            },
+            {
+              "type": "theory",
+              "nav_label": "Итог",
+              "eyebrow": "LAST · TAKEAWAY",
+              "title": "Что забрать с собой",
+              "terminal_label": "summary.txt",
+              "rule_lines": [],
+              "formulas": [],
+              "mistakes": [],
+              "tip": "Повтори -s/-es и вопросы с do/does.",
+              "key_phrases": [
+                {
+                  "original": "every morning",
+                  "translation": "каждое утро",
+                  "note": "Привычка"
+                },
+                {
+                  "original": "start at...",
+                  "translation": "начинать в...",
+                  "note": "Время"
+                },
+                {
+                  "original": "on weekdays",
+                  "translation": "по будням",
+                  "note": "Дни"
+                }
+              ],
+              "content": "Present Simple — это привычка, факт или расписание. В третьем лице не забывай -s, а после does возвращай глагол к базовой форме."
+            }
+          ],
+          "catalog_visible": true
+        },
+        {
+          "id": 103,
+          "slug": "talking-about-the-past",
+          "module": "A2 // CORE",
+          "level": "A2",
+          "cefr": "A2",
+          "duration": "20–30 мин",
+          "title": "Talking About the Past",
+          "subtitle": "Расскажи, что было вчера и в прошлые выходные.",
+          "description": "Расскажи, что было вчера и в прошлые выходные.",
+          "goals": [
+            "Рассказывать о завершённых событиях.",
+            "Использовать правильные и неправильные формы.",
+            "Задавать вопросы с did и строить отрицания."
+          ],
+          "prerequisites": [
+            "Present Simple и местоимения."
+          ],
+          "completion": {
+            "type": "all_blocks",
+            "min_quiz_accuracy": 0.7,
+            "require_reading": false
+          },
+          "badge": "A2",
+          "schema_version": 1,
+          "hero_check": {
+            "bad": "I have seen him yesterday.",
+            "error": "TIME_ANCHOR_CONFLICT",
+            "pointer": "yesterday → Past Simple",
+            "good": "I saw him yesterday.",
+            "result": "1 rule applied"
+          },
+          "blocks": [
+            {
+              "type": "theory",
+              "nav_label": "Теория",
+              "eyebrow": "01 · A2 FOCUS",
+              "title": "Главная идея",
+              "terminal_label": "grammar.rule",
+              "rule_lines": [],
+              "formulas": [],
+              "mistakes": [
+                {
+                  "bad": "I didn't went.",
+                  "good": "I didn't go.",
+                  "why": "После didn't — V1."
+                },
+                {
+                  "bad": "Did you saw it?",
+                  "good": "Did you see it?",
+                  "why": "После did — V1."
+                }
+              ],
+              "tip": "Маркеры yesterday, last week, two days ago обычно требуют Past Simple. После did/didn't не ставь V2.",
+              "key_phrases": [
+                {
+                  "original": "yesterday",
+                  "translation": "вчера",
+                  "note": "Закрытое время"
+                },
+                {
+                  "original": "last weekend",
+                  "translation": "в прошлые выходные",
+                  "note": "Период"
+                },
+                {
+                  "original": "two days ago",
+                  "translation": "два дня назад",
+                  "note": "ago"
+                }
+              ],
+              "content": "Past Simple говорит о завершённом прошлом: I visited my sister yesterday. У правильных глаголов -ed, неправильные нужно запомнить: go → went. Вопрос и отрицание строятся с did + базовая форма."
+            },
+            {
+              "type": "reading_heavy",
+              "nav_label": "Контекст",
+              "eyebrow": "02 · REAL LIFE",
+              "title": "В реальной ситуации",
+              "intro": "История о дождливом субботнем пикнике.",
+              "word_count_label": "90–120 слов",
+              "glossary_hint": "Нажми на слово, чтобы увидеть перевод.",
+              "text": "<p>Last Saturday, Leo planned a picnic. He bought bread, cheese and two apples. But at noon it started to rain. He didn't cancel the plan. He called Mia and they met at a small café instead.</p><p>They talked for two hours. Mia told him about her new job and Leo showed her photos from his trip. They didn't go to the park, but they had a good afternoon.</p>",
+              "glossary": [
+                {
+                  "word": "planned",
+                  "translation": "планировал",
+                  "explanation": "plan → planned"
+                },
+                {
+                  "word": "bought",
+                  "translation": "купил",
+                  "explanation": "buy → bought"
+                },
+                {
+                  "word": "cancelled",
+                  "translation": "отменил",
+                  "explanation": "cancel → cancelled"
+                },
+                {
+                  "word": "instead",
+                  "translation": "вместо этого",
+                  "explanation": "альтернатива"
+                }
+              ]
+            },
+            {
+              "type": "quiz",
+              "nav_label": "Проверка",
+              "eyebrow": "03 · CHECK",
+              "title": "Проверь себя",
+              "intro": "Восемь вопросов: выбор, пропуски, порядок слов и понимание.",
+              "questions": [
+                {
+                  "question": "Yesterday I ___ to the park.",
+                  "options": [
+                    "go",
+                    "went",
+                    "gone"
+                  ],
+                  "correct": 1,
+                  "explanation": "go → went."
+                },
+                {
+                  "question": "She ___ call me.",
+                  "options": [
+                    "didn't",
+                    "doesn't",
+                    "wasn't"
+                  ],
+                  "correct": 0,
+                  "explanation": "Отрицание с did."
+                },
+                {
+                  "question": "___ you see the film?",
+                  "options": [
+                    "Did",
+                    "Do",
+                    "Were"
+                  ],
+                  "correct": 0,
+                  "explanation": "Вопрос с Did."
+                },
+                {
+                  "question": "We ___ dinner at seven.",
+                  "options": [
+                    "have",
+                    "had",
+                    "has"
+                  ],
+                  "correct": 1,
+                  "explanation": "have → had."
+                },
+                {
+                  "question": "I ___ a new jacket last week.",
+                  "options": [
+                    "buyed",
+                    "bought",
+                    "buy"
+                  ],
+                  "correct": 1,
+                  "explanation": "buy → bought."
+                },
+                {
+                  "question": "Выбери правильное предложение.",
+                  "options": [
+                    "I didn't go to work yesterday.",
+                    "I not went to work yesterday.",
+                    "I didn't went to work yesterday."
+                  ],
+                  "correct": 0,
+                  "explanation": "didn't + go."
+                },
+                {
+                  "question": "He ___ his keys.",
+                  "options": [
+                    "losed",
+                    "lost",
+                    "lose"
+                  ],
+                  "correct": 1,
+                  "explanation": "lose → lost."
+                },
+                {
+                  "question": "They ___ happy after the trip.",
+                  "options": [
+                    "were",
+                    "was",
+                    "are"
+                  ],
+                  "correct": 0,
+                  "explanation": "They + were."
+                }
+              ]
+            },
+            {
+              "type": "practice_write",
+              "nav_label": "Письмо",
+              "eyebrow": "04 · YOUR TURN",
+              "title": "Собственный ответ",
+              "prompt": "Опиши один день из прошлых выходных: пять Past Simple, два неправильных глагола и вопрос или отрицание.",
+              "brief": "Следуй чек-листу и используй язык урока. Проверь смысл, а не только форму.",
+              "min_words": 60,
+              "max_words": 100,
+              "constraints": [
+                "По чек-листу",
+                "Язык урока",
+                "Проверь смысл"
+              ],
+              "suggestions": [
+                "In my experience ...",
+                "One example is ...",
+                "I would say ...",
+                "This matters because ..."
+              ],
+              "checklist": [
+                "Есть вступление и пример.",
+                "Есть минимум две конструкции урока.",
+                "Есть вывод или следующий шаг."
+              ],
+              "placeholder": "Start here ...",
+              "save_label": "Сохранить работу",
+              "restore_hint": "Черновик хранится в этом браузере."
+            },
+            {
+              "type": "theory",
+              "nav_label": "Итог",
+              "eyebrow": "LAST · TAKEAWAY",
+              "title": "Что забрать с собой",
+              "terminal_label": "summary.txt",
+              "rule_lines": [],
+              "formulas": [],
+              "mistakes": [],
+              "tip": "Повтори go, see, buy, have.",
+              "key_phrases": [
+                {
+                  "original": "yesterday",
+                  "translation": "вчера",
+                  "note": "Закрытое время"
+                },
+                {
+                  "original": "last weekend",
+                  "translation": "в прошлые выходные",
+                  "note": "Период"
+                },
+                {
+                  "original": "two days ago",
+                  "translation": "два дня назад",
+                  "note": "ago"
+                }
+              ],
+              "content": "Past Simple сообщает, что событие завершено. Не путай V2 в утверждении с базовой формой после did/didn't."
+            }
+          ],
+          "catalog_visible": true
+        },
+        {
+          "id": 104,
+          "slug": "plans,-experiences-and-comparisons",
+          "module": "A2 // CORE",
+          "level": "A2",
+          "cefr": "A2",
+          "duration": "20–30 мин",
+          "title": "Plans, Experiences and Comparisons",
+          "subtitle": "Говори о планах, опыте и изменениях.",
+          "description": "Говори о планах, опыте и изменениях.",
+          "goals": [
+            "Говорить о планах.",
+            "Спрашивать об опыте.",
+            "Сравнивать людей, места и изменения."
+          ],
+          "prerequisites": [
+            "Past Simple и базовые прилагательные."
+          ],
+          "completion": {
+            "type": "all_blocks",
+            "min_quiz_accuracy": 0.7,
+            "require_reading": false
+          },
+          "badge": "A2",
+          "schema_version": 1,
+          "hero_check": {
+            "bad": "I have seen him yesterday.",
+            "error": "TIME_ANCHOR_CONFLICT",
+            "pointer": "yesterday → Past Simple",
+            "good": "I saw him yesterday.",
+            "result": "1 rule applied"
+          },
+          "blocks": [
+            {
+              "type": "theory",
+              "nav_label": "Теория",
+              "eyebrow": "01 · A2 FOCUS",
+              "title": "Главная идея",
+              "terminal_label": "grammar.rule",
+              "rule_lines": [],
+              "formulas": [],
+              "mistakes": [
+                {
+                  "bad": "I have went.",
+                  "good": "I have been.",
+                  "why": "be → been."
+                },
+                {
+                  "bad": "She is more taller.",
+                  "good": "She is taller.",
+                  "why": "Нельзя more + -er."
+                }
+              ],
+              "tip": "Не смешивай Have you ever...? с yesterday. Сравнивай формы: cheaper, more interesting, better.",
+              "key_phrases": [
+                {
+                  "original": "be going to",
+                  "translation": "собираться",
+                  "note": "План"
+                },
+                {
+                  "original": "Have you ever...?",
+                  "translation": "Ты когда-нибудь...?",
+                  "note": "Опыт"
+                },
+                {
+                  "original": "than",
+                  "translation": "чем",
+                  "note": "Сравнение"
+                }
+              ],
+              "content": "План: be going to + V1. Опыт: have/has + V3, часто с ever/never. Сравнение: -er или more + adjective. Точная дата в прошлом обычно требует Past Simple."
+            },
+            {
+              "type": "reading_heavy",
+              "nav_label": "Контекст",
+              "eyebrow": "02 · REAL LIFE",
+              "title": "В реальной ситуации",
+              "intro": "Письмо другу о новой работе и поездке.",
+              "word_count_label": "90–120 слов",
+              "glossary_hint": "Нажми на слово, чтобы увидеть перевод.",
+              "text": "<p>Hi Sam, I'm going to start a new job in June. The office is closer than my old one, so I'm going to walk to work. I have never worked in a big team before, but I'm excited.</p><p>Have you ever visited Bristol? I'm going there next month for training. My new manager says the city is quieter than London but more expensive than I think.</p>",
+              "glossary": [
+                {
+                  "word": "closer",
+                  "translation": "ближе",
+                  "explanation": "close → closer"
+                },
+                {
+                  "word": "training",
+                  "translation": "обучение",
+                  "explanation": "подготовка"
+                },
+                {
+                  "word": "quieter",
+                  "translation": "тише",
+                  "explanation": "quiet → quieter"
+                },
+                {
+                  "word": "expensive",
+                  "translation": "дорогой",
+                  "explanation": "прилагательное"
+                }
+              ]
+            },
+            {
+              "type": "quiz",
+              "nav_label": "Проверка",
+              "eyebrow": "03 · CHECK",
+              "title": "Проверь себя",
+              "intro": "Восемь вопросов: выбор, пропуски, порядок слов и понимание.",
+              "questions": [
+                {
+                  "question": "I ___ visit my cousin tomorrow.",
+                  "options": [
+                    "am going to",
+                    "go to",
+                    "will to"
+                  ],
+                  "correct": 0,
+                  "explanation": "План: am going to."
+                },
+                {
+                  "question": "She has ___ sushi before.",
+                  "options": [
+                    "eat",
+                    "ate",
+                    "eaten"
+                  ],
+                  "correct": 2,
+                  "explanation": "have + V3."
+                },
+                {
+                  "question": "This bag is ___ than that one.",
+                  "options": [
+                    "cheap",
+                    "cheaper",
+                    "cheapest"
+                  ],
+                  "correct": 1,
+                  "explanation": "cheaper."
+                },
+                {
+                  "question": "We ___ to Spain last summer.",
+                  "options": [
+                    "go",
+                    "went",
+                    "gone"
+                  ],
+                  "correct": 1,
+                  "explanation": "last summer → Past Simple."
+                },
+                {
+                  "question": "I have ___ finished my homework.",
+                  "options": [
+                    "yet",
+                    "already",
+                    "ago"
+                  ],
+                  "correct": 1,
+                  "explanation": "already — уже."
+                },
+                {
+                  "question": "The city is ___ than ten years ago.",
+                  "options": [
+                    "busy",
+                    "busier",
+                    "more busy"
+                  ],
+                  "correct": 1,
+                  "explanation": "busy → busier."
+                },
+                {
+                  "question": "Выбери план.",
+                  "options": [
+                    "We're going to move in May.",
+                    "We move in May yesterday.",
+                    "We are move in May."
+                  ],
+                  "correct": 0,
+                  "explanation": "be going to + V1."
+                },
+                {
+                  "question": "“Have you ever ___ Turkish food?”",
+                  "options": [
+                    "eat",
+                    "ate",
+                    "eaten"
+                  ],
+                  "correct": 2,
+                  "explanation": "ever + V3."
+                }
+              ]
+            },
+            {
+              "type": "practice_write",
+              "nav_label": "Письмо",
+              "eyebrow": "04 · YOUR TURN",
+              "title": "Собственный ответ",
+              "prompt": "Напиши сообщение другу о плане, опыте и одном изменении. Используй be going to, Have you ever...? и сравнение.",
+              "brief": "Следуй чек-листу и используй язык урока. Проверь смысл, а не только форму.",
+              "min_words": 60,
+              "max_words": 100,
+              "constraints": [
+                "По чек-листу",
+                "Язык урока",
+                "Проверь смысл"
+              ],
+              "suggestions": [
+                "In my experience ...",
+                "One example is ...",
+                "I would say ...",
+                "This matters because ..."
+              ],
+              "checklist": [
+                "Есть вступление и пример.",
+                "Есть минимум две конструкции урока.",
+                "Есть вывод или следующий шаг."
+              ],
+              "placeholder": "Start here ...",
+              "save_label": "Сохранить работу",
+              "restore_hint": "Черновик хранится в этом браузере."
+            },
+            {
+              "type": "theory",
+              "nav_label": "Итог",
+              "eyebrow": "LAST · TAKEAWAY",
+              "title": "Что забрать с собой",
+              "terminal_label": "summary.txt",
+              "rule_lines": [],
+              "formulas": [],
+              "mistakes": [],
+              "tip": "Повтори V3 и формы good/busy/expensive.",
+              "key_phrases": [
+                {
+                  "original": "be going to",
+                  "translation": "собираться",
+                  "note": "План"
+                },
+                {
+                  "original": "Have you ever...?",
+                  "translation": "Ты когда-нибудь...?",
+                  "note": "Опыт"
+                },
+                {
+                  "original": "than",
+                  "translation": "чем",
+                  "note": "Сравнение"
+                }
+              ],
+              "content": "План — be going to, опыт — have/has + V3, сравнение — -er или more. Точная дата в прошлом возвращает Past Simple."
+            }
+          ],
+          "catalog_visible": true
+        },
+        {
+          "id": 105,
+          "slug": "tell-a-better-story",
+          "module": "B1 // CORE",
+          "level": "B1",
+          "cefr": "B1",
+          "duration": "20–30 мин",
+          "title": "Tell a Better Story",
+          "subtitle": "Свяжи события в живую историю.",
+          "description": "Свяжи события в живую историю.",
+          "goals": [
+            "Различать фон и завершённое событие.",
+            "Соединять части через when/while.",
+            "Рассказывать историю с началом, поворотом и финалом."
+          ],
+          "prerequisites": [
+            "Past Simple и простые союзы."
+          ],
+          "completion": {
+            "type": "all_blocks",
+            "min_quiz_accuracy": 0.7,
+            "require_reading": false
+          },
+          "badge": "B1",
+          "schema_version": 1,
+          "hero_check": {
+            "bad": "I have seen him yesterday.",
+            "error": "TIME_ANCHOR_CONFLICT",
+            "pointer": "yesterday → Past Simple",
+            "good": "I saw him yesterday.",
+            "result": "1 rule applied"
+          },
+          "blocks": [
+            {
+              "type": "theory",
+              "nav_label": "Теория",
+              "eyebrow": "01 · B1 FOCUS",
+              "title": "Главная идея",
+              "terminal_label": "grammar.rule",
+              "rule_lines": [],
+              "formulas": [],
+              "mistakes": [
+                {
+                  "bad": "When I was walked...",
+                  "good": "When I was walking...",
+                  "why": "После be нужен -ing."
+                },
+                {
+                  "bad": "While I cooked, he called.",
+                  "good": "While I was cooking, he called.",
+                  "why": "While подчёркивает длительность."
+                }
+              ],
+              "tip": "Сцена, поворот, финал. Фон — Continuous, движение — Simple.",
+              "key_phrases": [
+                {
+                  "original": "while",
+                  "translation": "пока",
+                  "note": "Фон"
+                },
+                {
+                  "original": "when",
+                  "translation": "когда",
+                  "note": "Поворот"
+                },
+                {
+                  "original": "suddenly",
+                  "translation": "внезапно",
+                  "note": "Событие"
+                }
+              ],
+              "content": "Past Continuous — фон: I was walking home. Past Simple — событие: my phone rang. While вводит длительный фон, when — событие, которое его прерывает. Не делай всю историю Continuous."
+            },
+            {
+              "type": "reading_heavy",
+              "nav_label": "Контекст",
+              "eyebrow": "02 · REAL LIFE",
+              "title": "В реальной ситуации",
+              "intro": "История о поезде не в ту сторону.",
+              "word_count_label": "90–120 слов",
+              "glossary_hint": "Нажми на слово, чтобы увидеть перевод.",
+              "text": "<p>I was travelling to Brighton when I noticed the train was going north. A woman was reading a map, and two students were laughing near the window. I asked the conductor, “Is this the Brighton train?” He shook his head. “Not today.”</p><p>At the next station, I got off and called my friend. She was waiting at Brighton station. While I was waiting for the next train, I bought a coffee and laughed at my mistake.</p>",
+              "glossary": [
+                {
+                  "word": "noticed",
+                  "translation": "заметил",
+                  "explanation": "notice → noticed"
+                },
+                {
+                  "word": "conductor",
+                  "translation": "проводник",
+                  "explanation": "сотрудник поезда"
+                },
+                {
+                  "word": "delay",
+                  "translation": "задержка",
+                  "explanation": "опоздание"
+                },
+                {
+                  "word": "still",
+                  "translation": "до сих пор",
+                  "explanation": "всё ещё"
+                }
+              ]
+            },
+            {
+              "type": "quiz",
+              "nav_label": "Проверка",
+              "eyebrow": "03 · CHECK",
+              "title": "Проверь себя",
+              "intro": "Восемь вопросов: выбор, пропуски, порядок слов и понимание.",
+              "questions": [
+                {
+                  "question": "While I ___ home, it started raining.",
+                  "options": [
+                    "walked",
+                    "was walking",
+                    "walk"
+                  ],
+                  "correct": 1,
+                  "explanation": "Фон: was walking."
+                },
+                {
+                  "question": "She ___ when the phone rang.",
+                  "options": [
+                    "cooked",
+                    "was cooking",
+                    "cooks"
+                  ],
+                  "correct": 1,
+                  "explanation": "Длительный фон."
+                },
+                {
+                  "question": "When I saw him, he ___ at the bus stop.",
+                  "options": [
+                    "stood",
+                    "was standing",
+                    "stands"
+                  ],
+                  "correct": 1,
+                  "explanation": "was standing."
+                },
+                {
+                  "question": "We ___ dinner when the lights went out.",
+                  "options": [
+                    "had",
+                    "were having",
+                    "have"
+                  ],
+                  "correct": 1,
+                  "explanation": "were having."
+                },
+                {
+                  "question": "First we packed, ___ we left.",
+                  "options": [
+                    "then",
+                    "while",
+                    "because"
+                  ],
+                  "correct": 0,
+                  "explanation": "Последовательность: then."
+                },
+                {
+                  "question": "Выбери правильное предложение.",
+                  "options": [
+                    "While I was reading, she called.",
+                    "While I readed, she called.",
+                    "When I was read, she called."
+                  ],
+                  "correct": 0,
+                  "explanation": "While + was reading."
+                },
+                {
+                  "question": "Выбери правильное предложение.",
+                  "options": [
+                    "He was running when he fell.",
+                    "He ran when he was fall.",
+                    "He was run when he fell."
+                  ],
+                  "correct": 0,
+                  "explanation": "Фон + событие."
+                },
+                {
+                  "question": "At 8 p.m. yesterday I ___.",
+                  "options": [
+                    "was studying",
+                    "studied",
+                    "study"
+                  ],
+                  "correct": 0,
+                  "explanation": "Действие в процессе."
+                }
+              ]
+            },
+            {
+              "type": "practice_write",
+              "nav_label": "Письмо",
+              "eyebrow": "04 · YOUR TURN",
+              "title": "Собственный ответ",
+              "prompt": "Расскажи историю о неожиданном событии: фон, два события и связки when/while.",
+              "brief": "Следуй чек-листу и используй язык урока. Проверь смысл, а не только форму.",
+              "min_words": 80,
+              "max_words": 130,
+              "constraints": [
+                "По чек-листу",
+                "Язык урока",
+                "Проверь смысл"
+              ],
+              "suggestions": [
+                "In my experience ...",
+                "One example is ...",
+                "I would say ...",
+                "This matters because ..."
+              ],
+              "checklist": [
+                "Есть вступление и пример.",
+                "Есть минимум две конструкции урока.",
+                "Есть вывод или следующий шаг."
+              ],
+              "placeholder": "Start here ...",
+              "save_label": "Сохранить работу",
+              "restore_hint": "Черновик хранится в этом браузере."
+            },
+            {
+              "type": "theory",
+              "nav_label": "Итог",
+              "eyebrow": "LAST · TAKEAWAY",
+              "title": "Что забрать с собой",
+              "terminal_label": "summary.txt",
+              "rule_lines": [],
+              "formulas": [],
+              "mistakes": [],
+              "tip": "Перескажи историю из чтения вслух, меняя when и while.",
+              "key_phrases": [
+                {
+                  "original": "while",
+                  "translation": "пока",
+                  "note": "Фон"
+                },
+                {
+                  "original": "when",
+                  "translation": "когда",
+                  "note": "Поворот"
+                },
+                {
+                  "original": "suddenly",
+                  "translation": "внезапно",
+                  "note": "Событие"
+                }
+              ],
+              "content": "История держится на контрасте: Continuous показывает, что уже происходило, Simple сообщает, что изменило ситуацию."
+            }
+          ],
+          "catalog_visible": true
+        },
+        {
+          "id": 106,
+          "slug": "speak-with-confidence",
+          "module": "B1 // CORE",
+          "level": "B1",
+          "cefr": "B1",
+          "duration": "25–35 мин",
+          "title": "Speak with Confidence",
+          "subtitle": "Советуй, проси и говори о вероятности.",
+          "description": "Советуй, проси и говори о вероятности.",
+          "goals": [
+            "Давать советы.",
+            "Различать must/have to.",
+            "Смягчать просьбы."
+          ],
+          "prerequisites": [
+            "Present Simple и базовый can."
+          ],
+          "completion": {
+            "type": "all_blocks",
+            "min_quiz_accuracy": 0.7,
+            "require_reading": false
+          },
+          "badge": "B1",
+          "schema_version": 1,
+          "hero_check": {
+            "bad": "I have seen him yesterday.",
+            "error": "TIME_ANCHOR_CONFLICT",
+            "pointer": "yesterday → Past Simple",
+            "good": "I saw him yesterday.",
+            "result": "1 rule applied"
+          },
+          "blocks": [
+            {
+              "type": "theory",
+              "nav_label": "Теория",
+              "eyebrow": "01 · B1 FOCUS",
+              "title": "Главная идея",
+              "terminal_label": "grammar.rule",
+              "rule_lines": [],
+              "formulas": [],
+              "mistakes": [
+                {
+                  "bad": "You should to rest.",
+                  "good": "You should rest.",
+                  "why": "После should нет to."
+                },
+                {
+                  "bad": "You mustn't smoke = don't have to?",
+                  "good": "You don't have to smoke.",
+                  "why": "mustn't — запрет."
+                }
+              ],
+              "tip": "После should/must/might нет to. В третьем лице have to → has to.",
+              "key_phrases": [
+                {
+                  "original": "You should...",
+                  "translation": "Тебе следует...",
+                  "note": "Совет"
+                },
+                {
+                  "original": "I have to...",
+                  "translation": "Мне нужно...",
+                  "note": "Обязанность"
+                },
+                {
+                  "original": "Could you...?",
+                  "translation": "Не мог бы ты...?",
+                  "note": "Просьба"
+                }
+              ],
+              "content": "Should — совет; must — личная обязанность или правило; have to — внешняя необходимость; mustn't — запрет; don't have to — не обязан. Could you...? делает просьбу вежливой."
+            },
+            {
+              "type": "reading_heavy",
+              "nav_label": "Контекст",
+              "eyebrow": "02 · REAL LIFE",
+              "title": "В реальной ситуации",
+              "intro": "Рабочий диалог о срочном отчёте.",
+              "word_count_label": "80–110 слов",
+              "glossary_hint": "Нажми на слово, чтобы увидеть перевод.",
+              "text": "<p>“I have to finish the report by Friday,” Ana said. “You should start with the summary,” Ben replied. “And you mustn't send it without checking the numbers.”</p><p>“Could you look at the figures with me?” Ana asked. “I might be free after lunch. But I have to attend a call at two.” “We don't have to finish everything today,” Ana said.</p>",
+              "glossary": []
+            },
+            {
+              "type": "quiz",
+              "nav_label": "Проверка",
+              "eyebrow": "03 · CHECK",
+              "title": "Проверь себя",
+              "intro": "Восемь вопросов на понимание и форму.",
+              "questions": [
+                {
+                  "question": "You ___ see a doctor.",
+                  "options": [
+                    "should",
+                    "mustn't",
+                    "have"
+                  ],
+                  "correct": 0,
+                  "explanation": "Совет: should."
+                },
+                {
+                  "question": "We ___ wear a seatbelt.",
+                  "options": [
+                    "must",
+                    "shouldn't",
+                    "might"
+                  ],
+                  "correct": 0,
+                  "explanation": "Правило: must."
+                },
+                {
+                  "question": "The light is on; she ___ be at home.",
+                  "options": [
+                    "must",
+                    "can't",
+                    "shouldn't"
+                  ],
+                  "correct": 0,
+                  "explanation": "Сильная вероятность."
+                },
+                {
+                  "question": "___ I open the window?",
+                  "options": [
+                    "Could",
+                    "Must",
+                    "Should"
+                  ],
+                  "correct": 0,
+                  "explanation": "Вежливая просьба."
+                },
+                {
+                  "question": "I ___ work late tomorrow.",
+                  "options": [
+                    "have to",
+                    "has to",
+                    "must to"
+                  ],
+                  "correct": 0,
+                  "explanation": "I + have to."
+                },
+                {
+                  "question": "You ___ smoke here.",
+                  "options": [
+                    "mustn't",
+                    "don't have to",
+                    "might not"
+                  ],
+                  "correct": 0,
+                  "explanation": "Запрет."
+                },
+                {
+                  "question": "You ___ apologize.",
+                  "options": [
+                    "should",
+                    "must to",
+                    "should to"
+                  ],
+                  "correct": 0,
+                  "explanation": "should + V1."
+                },
+                {
+                  "question": "She ___ come later.",
+                  "options": [
+                    "might",
+                    "musts",
+                    "might to"
+                  ],
+                  "correct": 0,
+                  "explanation": "might + V1."
+                }
+              ]
+            },
+            {
+              "type": "practice_write",
+              "nav_label": "Письмо",
+              "eyebrow": "04 · YOUR TURN",
+              "title": "Собственный ответ",
+              "prompt": "Напиши диалог-совет для перегруженного друга: два совета, обязанность, запрет и просьба.",
+              "brief": "Следуй чек-листу; проверь смысл, а не только форму.",
+              "min_words": 70,
+              "max_words": 160,
+              "constraints": [
+                "По чек-листу",
+                "Язык урока",
+                "Проверь смысл"
+              ],
+              "suggestions": [
+                "In my experience ...",
+                "One example is ...",
+                "I would say ...",
+                "This matters because ..."
+              ],
+              "checklist": [
+                "Есть вступление и пример.",
+                "Есть минимум две конструкции урока.",
+                "Есть вывод."
+              ],
+              "placeholder": "Start here ...",
+              "save_label": "Сохранить работу",
+              "restore_hint": "Черновик хранится в этом браузере."
+            },
+            {
+              "type": "theory",
+              "nav_label": "Итог",
+              "eyebrow": "LAST · TAKEAWAY",
+              "title": "Что забрать с собой",
+              "terminal_label": "summary.txt",
+              "rule_lines": [],
+              "formulas": [],
+              "mistakes": [],
+              "tip": "Придумай три фразы для рабочей ситуации.",
+              "key_phrases": [
+                {
+                  "original": "You should...",
+                  "translation": "Тебе следует...",
+                  "note": "Совет"
+                },
+                {
+                  "original": "I have to...",
+                  "translation": "Мне нужно...",
+                  "note": "Обязанность"
+                },
+                {
+                  "original": "Could you...?",
+                  "translation": "Не мог бы ты...?",
+                  "note": "Просьба"
+                }
+              ],
+              "content": "Should советует, must/have to обязывают, mustn't запрещает, might оставляет вероятность."
+            }
+          ],
+          "catalog_visible": true
+        },
+        {
+          "id": 107,
+          "slug": "nuance-in-english",
+          "module": "B2 // CORE",
+          "level": "B2",
+          "cefr": "B2",
+          "duration": "25–35 мин",
+          "title": "Nuance in English",
+          "subtitle": "Покажи разницу между результатом и длительностью.",
+          "description": "Покажи разницу между результатом и длительностью.",
+          "goals": [
+            "Выбирать Simple/Continuous по смыслу.",
+            "Использовать since/for.",
+            "Замечать stative verbs."
+          ],
+          "prerequisites": [
+            "Present Perfect и понимание for/since."
+          ],
+          "completion": {
+            "type": "all_blocks",
+            "min_quiz_accuracy": 0.7,
+            "require_reading": false
+          },
+          "badge": "B2",
+          "schema_version": 1,
+          "hero_check": {
+            "bad": "I have seen him yesterday.",
+            "error": "TIME_ANCHOR_CONFLICT",
+            "pointer": "yesterday → Past Simple",
+            "good": "I saw him yesterday.",
+            "result": "1 rule applied"
+          },
+          "blocks": [
+            {
+              "type": "theory",
+              "nav_label": "Теория",
+              "eyebrow": "01 · B2 FOCUS",
+              "title": "Главная идея",
+              "terminal_label": "grammar.rule",
+              "rule_lines": [],
+              "formulas": [],
+              "mistakes": [
+                {
+                  "bad": "I have been knowing.",
+                  "good": "I have known.",
+                  "why": "Stative verb."
+                },
+                {
+                  "bad": "since two hours",
+                  "good": "for two hours",
+                  "why": "for + период."
+                }
+              ],
+              "tip": "Не говори I have been knowing. С since — точка, с for — отрезок.",
+              "key_phrases": [
+                {
+                  "original": "have done",
+                  "translation": "сделал",
+                  "note": "Результат"
+                },
+                {
+                  "original": "have been doing",
+                  "translation": "занимался",
+                  "note": "Длительность"
+                },
+                {
+                  "original": "since 2020",
+                  "translation": "с 2020",
+                  "note": "Старт"
+                }
+              ],
+              "content": "Present Perfect Simple (have done) — результат; Present Perfect Continuous (have been doing) — длительность. Since + точка старта; for + период. Stative verbs (know, believe) обычно не ставятся в Continuous."
+            },
+            {
+              "type": "reading_heavy",
+              "nav_label": "Контекст",
+              "eyebrow": "02 · REAL LIFE",
+              "title": "В реальной ситуации",
+              "intro": "Разговор о проекте, который идёт слишком долго.",
+              "word_count_label": "80–110 слов",
+              "glossary_hint": "Нажми на слово, чтобы увидеть перевод.",
+              "text": "<p>“How long have you been working on this?” “Since January. I've written three drafts, but the client has been changing the brief.” “Have you finished the introduction?” “Yes, I've just sent it.”</p><p>“And the budget?” “I've been checking the numbers all morning. I've found two errors so far. I've known about one since Friday.”</p>",
+              "glossary": []
+            },
+            {
+              "type": "quiz",
+              "nav_label": "Проверка",
+              "eyebrow": "03 · CHECK",
+              "title": "Проверь себя",
+              "intro": "Восемь вопросов на понимание и форму.",
+              "questions": [
+                {
+                  "question": "I ___ here since 2020.",
+                  "options": [
+                    "work",
+                    "have worked",
+                    "am working"
+                  ],
+                  "correct": 1,
+                  "explanation": "since + Present Perfect."
+                },
+                {
+                  "question": "She ___ all morning.",
+                  "options": [
+                    "has been studying",
+                    "has studied",
+                    "studies"
+                  ],
+                  "correct": 0,
+                  "explanation": "Длительность."
+                },
+                {
+                  "question": "We ___ three emails so far.",
+                  "options": [
+                    "have sent",
+                    "have been sending",
+                    "sent"
+                  ],
+                  "correct": 0,
+                  "explanation": "Результат."
+                },
+                {
+                  "question": "He ___ for two hours.",
+                  "options": [
+                    "has been running",
+                    "has run",
+                    "runs"
+                  ],
+                  "correct": 0,
+                  "explanation": "for + длительность."
+                },
+                {
+                  "question": "I have known her ___ years.",
+                  "options": [
+                    "for",
+                    "since",
+                    "from"
+                  ],
+                  "correct": 0,
+                  "explanation": "for + период."
+                },
+                {
+                  "question": "Выбери правильное.",
+                  "options": [
+                    "I have known her for years.",
+                    "I have been knowing her for years.",
+                    "I know her since years."
+                  ],
+                  "correct": 0,
+                  "explanation": "know — stative."
+                },
+                {
+                  "question": "The room smells of paint. Someone ___.",
+                  "options": [
+                    "has been painting",
+                    "has painted",
+                    "paints"
+                  ],
+                  "correct": 0,
+                  "explanation": "Недавний процесс."
+                },
+                {
+                  "question": "I ___ coffee all morning.",
+                  "options": [
+                    "have been drinking",
+                    "have drunk",
+                    "drink"
+                  ],
+                  "correct": 0,
+                  "explanation": "all morning."
+                }
+              ]
+            },
+            {
+              "type": "practice_write",
+              "nav_label": "Письмо",
+              "eyebrow": "04 · YOUR TURN",
+              "title": "Собственный ответ",
+              "prompt": "Опиши рабочий опыт: что сделано и что длится. Используй both perfect forms, since/for и stative verb.",
+              "brief": "Следуй чек-листу; проверь смысл, а не только форму.",
+              "min_words": 90,
+              "max_words": 200,
+              "constraints": [
+                "По чек-листу",
+                "Язык урока",
+                "Проверь смысл"
+              ],
+              "suggestions": [
+                "In my experience ...",
+                "One example is ...",
+                "I would say ...",
+                "This matters because ..."
+              ],
+              "checklist": [
+                "Есть вступление и пример.",
+                "Есть минимум две конструкции урока.",
+                "Есть вывод."
+              ],
+              "placeholder": "Start here ...",
+              "save_label": "Сохранить работу",
+              "restore_hint": "Черновик хранится в этом браузере."
+            },
+            {
+              "type": "theory",
+              "nav_label": "Итог",
+              "eyebrow": "LAST · TAKEAWAY",
+              "title": "Что забрать с собой",
+              "terminal_label": "summary.txt",
+              "rule_lines": [],
+              "formulas": [],
+              "mistakes": [],
+              "tip": "Повтори since/for и stative verbs.",
+              "key_phrases": [
+                {
+                  "original": "have done",
+                  "translation": "сделал",
+                  "note": "Результат"
+                },
+                {
+                  "original": "have been doing",
+                  "translation": "занимался",
+                  "note": "Длительность"
+                },
+                {
+                  "original": "since 2020",
+                  "translation": "с 2020",
+                  "note": "Старт"
+                }
+              ],
+              "content": "Simple — результат, Continuous — процесс. Решает смысл."
+            }
+          ],
+          "catalog_visible": true
+        },
+        {
+          "id": 108,
+          "slug": "build-strong-arguments",
+          "module": "B2 // CORE",
+          "level": "B2",
+          "cefr": "B2",
+          "duration": "25–35 мин",
+          "title": "Build Strong Arguments",
+          "subtitle": "Спорь ясно, точно и без давления.",
+          "description": "Спорь ясно, точно и без давления.",
+          "goals": [
+            "Строить тезис и вывод.",
+            "Использовать linking/concession.",
+            "Смягчать утверждения."
+          ],
+          "prerequisites": [
+            "B1: linking words и фразы мнения."
+          ],
+          "completion": {
+            "type": "all_blocks",
+            "min_quiz_accuracy": 0.7,
+            "require_reading": false
+          },
+          "badge": "B2",
+          "schema_version": 1,
+          "hero_check": {
+            "bad": "I have seen him yesterday.",
+            "error": "TIME_ANCHOR_CONFLICT",
+            "pointer": "yesterday → Past Simple",
+            "good": "I saw him yesterday.",
+            "result": "1 rule applied"
+          },
+          "blocks": [
+            {
+              "type": "theory",
+              "nav_label": "Теория",
+              "eyebrow": "01 · B2 FOCUS",
+              "title": "Главная идея",
+              "terminal_label": "grammar.rule",
+              "rule_lines": [],
+              "formulas": [],
+              "mistakes": [
+                {
+                  "bad": "Although the weather was bad, ...",
+                  "good": "Despite the bad weather, ...",
+                  "why": "После despite — noun."
+                },
+                {
+                  "bad": "This is definitely true.",
+                  "good": "This may be true.",
+                  "why": "Hedging."
+                }
+              ],
+              "tip": "Although + clause; despite + noun/-ing. Избегай everybody knows.",
+              "key_phrases": [
+                {
+                  "original": "however",
+                  "translation": "однако",
+                  "note": "Контраст"
+                },
+                {
+                  "original": "although",
+                  "translation": "хотя",
+                  "note": "Уступка"
+                },
+                {
+                  "original": "therefore",
+                  "translation": "поэтому",
+                  "note": "Вывод"
+                }
+              ],
+              "content": "Аргументация соединяет идеи: however, therefore, moreover. Concession (although/despite) признаёт другую сторону. Hedging (may, tend to, it seems) делает утверждения точнее."
+            },
+            {
+              "type": "reading_heavy",
+              "nav_label": "Контекст",
+              "eyebrow": "02 · REAL LIFE",
+              "title": "В реальной ситуации",
+              "intro": "Мнение о четырёхдневной рабочей неделе.",
+              "word_count_label": "80–110 слов",
+              "glossary_hint": "Нажми на слово, чтобы увидеть перевод.",
+              "text": "<p>Some companies have tested a four-day week. The results are promising, although the samples are still small. Employees tend to report less stress, and some teams maintain the same output.</p><p>However, the model may not suit every sector. Hospitals need continuous cover. Therefore, a national policy should be flexible rather than universal. This does not weaken the case for trials; it suggests that context matters.</p>",
+              "glossary": []
+            },
+            {
+              "type": "quiz",
+              "nav_label": "Проверка",
+              "eyebrow": "03 · CHECK",
+              "title": "Проверь себя",
+              "intro": "Восемь вопросов на понимание и форму.",
+              "questions": [
+                {
+                  "question": "___ it was late, we continued.",
+                  "options": [
+                    "Although",
+                    "Despite",
+                    "However"
+                  ],
+                  "correct": 0,
+                  "explanation": "Although + clause."
+                },
+                {
+                  "question": "Самое академичное hedging:",
+                  "options": [
+                    "This may be explained by...",
+                    "This is definitely...",
+                    "Everybody knows..."
+                  ],
+                  "correct": 0,
+                  "explanation": "may — осторожно."
+                },
+                {
+                  "question": "The evidence ___ that the policy works.",
+                  "options": [
+                    "suggests",
+                    "suggest",
+                    "suggesting"
+                  ],
+                  "correct": 0,
+                  "explanation": "evidence + suggests."
+                },
+                {
+                  "question": "The plan is expensive. ___, it may save money.",
+                  "options": [
+                    "However",
+                    "Moreover",
+                    "Therefore"
+                  ],
+                  "correct": 0,
+                  "explanation": "Контраст."
+                },
+                {
+                  "question": "___ the bad weather, the event was a success.",
+                  "options": [
+                    "Despite",
+                    "Although",
+                    "However"
+                  ],
+                  "correct": 0,
+                  "explanation": "Despite + noun."
+                },
+                {
+                  "question": "While I agree, I ___.",
+                  "options": [
+                    "have some doubts about the details",
+                    "have some doubt about the details",
+                    "am some doubts"
+                  ],
+                  "correct": 0,
+                  "explanation": "Частичная позиция."
+                },
+                {
+                  "question": "The report is useful; ___, it needs evidence.",
+                  "options": [
+                    "however",
+                    "therefore",
+                    "for example"
+                  ],
+                  "correct": 0,
+                  "explanation": "Оговорка."
+                },
+                {
+                  "question": "I ___ agree with the first point.",
+                  "options": [
+                    "partly",
+                    "absolutely",
+                    "never"
+                  ],
+                  "correct": 0,
+                  "explanation": "Частичное согласие."
+                }
+              ]
+            },
+            {
+              "type": "practice_write",
+              "nav_label": "Письмо",
+              "eyebrow": "04 · YOUR TURN",
+              "title": "Собственный ответ",
+              "prompt": "Напиши аргументированное мнение о гибридной работе: тезис, аргумент, уступка и вывод.",
+              "brief": "Следуй чек-листу; проверь смысл, а не только форму.",
+              "min_words": 90,
+              "max_words": 200,
+              "constraints": [
+                "По чек-листу",
+                "Язык урока",
+                "Проверь смысл"
+              ],
+              "suggestions": [
+                "In my experience ...",
+                "One example is ...",
+                "I would say ...",
+                "This matters because ..."
+              ],
+              "checklist": [
+                "Есть вступление и пример.",
+                "Есть минимум две конструкции урока.",
+                "Есть вывод."
+              ],
+              "placeholder": "Start here ...",
+              "save_label": "Сохранить работу",
+              "restore_hint": "Черновик хранится в этом браузере."
+            },
+            {
+              "type": "theory",
+              "nav_label": "Итог",
+              "eyebrow": "LAST · TAKEAWAY",
+              "title": "Что забрать с собой",
+              "terminal_label": "summary.txt",
+              "rule_lines": [],
+              "formulas": [],
+              "mistakes": [],
+              "tip": "Повтори contrast/cause/result и hedging.",
+              "key_phrases": [
+                {
+                  "original": "however",
+                  "translation": "однако",
+                  "note": "Контраст"
+                },
+                {
+                  "original": "although",
+                  "translation": "хотя",
+                  "note": "Уступка"
+                },
+                {
+                  "original": "therefore",
+                  "translation": "поэтому",
+                  "note": "Вывод"
+                }
+              ],
+              "content": "Аргумент сильнее, когда признаёт ограничения."
+            }
+          ],
+          "catalog_visible": true
+        },
+        {
+          "id": 109,
+          "slug": "precision-and-register",
+          "module": "C1 // CORE",
+          "level": "C1",
+          "cefr": "C1",
+          "duration": "25–35 мин",
+          "title": "Precision and Register",
+          "subtitle": "Выбирай слова и тон под ситуацию.",
+          "description": "Выбирай слова и тон под ситуацию.",
+          "goals": [
+            "Различать регистр.",
+            "Использовать коллокации.",
+            "Перефразировать без потери смысла."
+          ],
+          "prerequisites": [
+            "B2: основы формальной переписки."
+          ],
+          "completion": {
+            "type": "all_blocks",
+            "min_quiz_accuracy": 0.7,
+            "require_reading": false
+          },
+          "badge": "C1",
+          "schema_version": 1,
+          "hero_check": {
+            "bad": "I have seen him yesterday.",
+            "error": "TIME_ANCHOR_CONFLICT",
+            "pointer": "yesterday → Past Simple",
+            "good": "I saw him yesterday.",
+            "result": "1 rule applied"
+          },
+          "blocks": [
+            {
+              "type": "theory",
+              "nav_label": "Теория",
+              "eyebrow": "01 · C1 FOCUS",
+              "title": "Главная идея",
+              "terminal_label": "grammar.rule",
+              "rule_lines": [],
+              "formulas": [],
+              "mistakes": [
+                {
+                  "bad": "I wanna ask...",
+                  "good": "I am writing to enquire...",
+                  "why": "Регистр."
+                },
+                {
+                  "bad": "big evidence",
+                  "good": "strong evidence",
+                  "why": "Коллокация."
+                }
+              ],
+              "tip": "Формальность — точность и уместность, а не длина слов.",
+              "key_phrases": [
+                {
+                  "original": "I am writing to...",
+                  "translation": "Я пишу, чтобы...",
+                  "note": "Цель"
+                },
+                {
+                  "original": "I would appreciate it if...",
+                  "translation": "Буду признателен...",
+                  "note": "Просьба"
+                },
+                {
+                  "original": "Please find attached...",
+                  "translation": "Прилагаю...",
+                  "note": "Документ"
+                }
+              ],
+              "content": "Register — соответствие языка ситуации. Формальное письмо избегает contractions и приказов: I am writing to enquire, please find attached, I would appreciate it if... Коллокации важнее дословного перевода: strong evidence, make a decision, conduct research."
+            },
+            {
+              "type": "reading_heavy",
+              "nav_label": "Контекст",
+              "eyebrow": "02 · REAL LIFE",
+              "title": "В реальной ситуации",
+              "intro": "Письмо после собеседования.",
+              "word_count_label": "80–110 слов",
+              "glossary_hint": "Нажми на слово, чтобы увидеть перевод.",
+              "text": "<p>Dear Ms Patel, I am writing to thank you for the interview and to confirm my interest in the role. I would appreciate it if you could let me know when a decision is expected.</p><p>I was impressed by the team's work on sustainable packaging. Please find attached a short portfolio. I remain available to provide further information. Yours sincerely, Alex Morgan</p>",
+              "glossary": []
+            },
+            {
+              "type": "quiz",
+              "nav_label": "Проверка",
+              "eyebrow": "03 · CHECK",
+              "title": "Проверь себя",
+              "intro": "Восемь вопросов на понимание и форму.",
+              "questions": [
+                {
+                  "question": "Формальное начало:",
+                  "options": [
+                    "I am writing to enquire about the position.",
+                    "I wanna ask about the job.",
+                    "Hey, what's up?"
+                  ],
+                  "correct": 0,
+                  "explanation": "I am writing to enquire."
+                },
+                {
+                  "question": "Точная коллокация:",
+                  "options": [
+                    "strong evidence",
+                    "big evidence",
+                    "heavy evidence"
+                  ],
+                  "correct": 0,
+                  "explanation": "strong evidence."
+                },
+                {
+                  "question": "Please find ___ my CV.",
+                  "options": [
+                    "attached",
+                    "attaching",
+                    "attach"
+                  ],
+                  "correct": 0,
+                  "explanation": "Please find attached."
+                },
+                {
+                  "question": "Формально «We need more time»:",
+                  "options": [
+                    "We require additional time.",
+                    "We need more time, yeah.",
+                    "Give us more time."
+                  ],
+                  "correct": 0,
+                  "explanation": "require — формальнее."
+                },
+                {
+                  "question": "I would appreciate it if you ___ send the report.",
+                  "options": [
+                    "could",
+                    "can",
+                    "will"
+                  ],
+                  "correct": 0,
+                  "explanation": "if you could."
+                },
+                {
+                  "question": "The findings ___ a clear trend.",
+                  "options": [
+                    "indicate",
+                    "indicates",
+                    "indicating"
+                  ],
+                  "correct": 0,
+                  "explanation": "findings + indicate."
+                },
+                {
+                  "question": "Формальная благодарность:",
+                  "options": [
+                    "Thank you for your assistance.",
+                    "Thanks a lot.",
+                    "Cheers."
+                  ],
+                  "correct": 0,
+                  "explanation": "assistance."
+                },
+                {
+                  "question": "Плохую новость начинают:",
+                  "options": [
+                    "We regret to inform you...",
+                    "Bad news: ...",
+                    "Sorry, but..."
+                  ],
+                  "correct": 0,
+                  "explanation": "We regret to inform you."
+                }
+              ]
+            },
+            {
+              "type": "practice_write",
+              "nav_label": "Письмо",
+              "eyebrow": "04 · YOUR TURN",
+              "title": "Собственный ответ",
+              "prompt": "Напиши формальное письмо: благодарность за встречу, срок решения, портфолио.",
+              "brief": "Следуй чек-листу; проверь смысл, а не только форму.",
+              "min_words": 90,
+              "max_words": 200,
+              "constraints": [
+                "По чек-листу",
+                "Язык урока",
+                "Проверь смысл"
+              ],
+              "suggestions": [
+                "In my experience ...",
+                "One example is ...",
+                "I would say ...",
+                "This matters because ..."
+              ],
+              "checklist": [
+                "Есть вступление и пример.",
+                "Есть минимум две конструкции урока.",
+                "Есть вывод."
+              ],
+              "placeholder": "Start here ...",
+              "save_label": "Сохранить работу",
+              "restore_hint": "Черновик хранится в этом браузере."
+            },
+            {
+              "type": "theory",
+              "nav_label": "Итог",
+              "eyebrow": "LAST · TAKEAWAY",
+              "title": "Что забрать с собой",
+              "terminal_label": "summary.txt",
+              "rule_lines": [],
+              "formulas": [],
+              "mistakes": [],
+              "tip": "Повтори formal email frames.",
+              "key_phrases": [
+                {
+                  "original": "I am writing to...",
+                  "translation": "Я пишу, чтобы...",
+                  "note": "Цель"
+                },
+                {
+                  "original": "I would appreciate it if...",
+                  "translation": "Буду признателен...",
+                  "note": "Просьба"
+                },
+                {
+                  "original": "Please find attached...",
+                  "translation": "Прилагаю...",
+                  "note": "Документ"
+                }
+              ],
+              "content": "Регистр создаётся последовательностью и точными коллокациями."
+            }
+          ],
+          "catalog_visible": true
+        },
+        {
+          "id": 110,
+          "slug": "complex-ideas-and-natural-fluency",
+          "module": "C1 // CORE",
+          "level": "C1",
+          "cefr": "C1",
+          "duration": "25–35 мин",
+          "title": "Complex Ideas and Natural Fluency",
+          "subtitle": "Соединяй сложные идеи без тяжеловесности.",
+          "description": "Соединяй сложные идеи без тяжеловесности.",
+          "goals": [
+            "Использовать inversion/cleft уместно.",
+            "Выделять главную мысль.",
+            "Связывать абзацы естественно."
+          ],
+          "prerequisites": [
+            "B2: сложные предложения и инверсия."
+          ],
+          "completion": {
+            "type": "all_blocks",
+            "min_quiz_accuracy": 0.7,
+            "require_reading": false
+          },
+          "badge": "C1",
+          "schema_version": 1,
+          "hero_check": {
+            "bad": "I have seen him yesterday.",
+            "error": "TIME_ANCHOR_CONFLICT",
+            "pointer": "yesterday → Past Simple",
+            "good": "I saw him yesterday.",
+            "result": "1 rule applied"
+          },
+          "blocks": [
+            {
+              "type": "theory",
+              "nav_label": "Теория",
+              "eyebrow": "01 · C1 FOCUS",
+              "title": "Главная идея",
+              "terminal_label": "grammar.rule",
+              "rule_lines": [],
+              "formulas": [],
+              "mistakes": [
+                {
+                  "bad": "Not only she...",
+                  "good": "Not only did she...",
+                  "why": "Inversion."
+                },
+                {
+                  "bad": "What I need it is...",
+                  "good": "What I need is...",
+                  "why": "Cleft без it."
+                }
+              ],
+              "tip": "Один акцент на абзац. Не перегружай текст инверсией.",
+              "key_phrases": [
+                {
+                  "original": "Not only...",
+                  "translation": "Не только...",
+                  "note": "Акцент"
+                },
+                {
+                  "original": "What matters is...",
+                  "translation": "Важно то...",
+                  "note": "Cleft"
+                },
+                {
+                  "original": "Had I known...",
+                  "translation": "Если бы я знал...",
+                  "note": "Инверсия"
+                }
+              ],
+              "content": "Inversion после Not only, Only after, Had I known добавляет акцент. Cleft sentences (What matters is..., It was ... that...) выделяют информацию. Cohesion держится на связях, а не на длине предложений."
+            },
+            {
+              "type": "reading_heavy",
+              "nav_label": "Контекст",
+              "eyebrow": "02 · REAL LIFE",
+              "title": "В реальной ситуации",
+              "intro": "Эссе о цене быстрого прогресса.",
+              "word_count_label": "80–110 слов",
+              "glossary_hint": "Нажми на слово, чтобы увидеть перевод.",
+              "text": "<p>What matters in language learning is not speed but consistency. Only after months of small, regular practice do most learners notice real change. It is this accumulated exposure that makes fluency possible.</p><p>Not only does regular practice improve recall, but it also reduces anxiety. However, consistency is difficult to sustain. Had I understood this earlier, I would have planned shorter sessions.</p>",
+              "glossary": []
+            },
+            {
+              "type": "quiz",
+              "nav_label": "Проверка",
+              "eyebrow": "03 · CHECK",
+              "title": "Проверь себя",
+              "intro": "Восемь вопросов на понимание и форму.",
+              "questions": [
+                {
+                  "question": "Not only ___ the deadline, but she improved the process.",
+                  "options": [
+                    "did she meet",
+                    "she met",
+                    "she did meet"
+                  ],
+                  "correct": 0,
+                  "explanation": "Not only + inversion."
+                },
+                {
+                  "question": "What I need ___ more time.",
+                  "options": [
+                    "is",
+                    "are",
+                    "be"
+                  ],
+                  "correct": 0,
+                  "explanation": "What I need is."
+                },
+                {
+                  "question": "Had I known, I ___ differently.",
+                  "options": [
+                    "would have acted",
+                    "would act",
+                    "had acted"
+                  ],
+                  "correct": 0,
+                  "explanation": "Третье условное."
+                },
+                {
+                  "question": "It was in Berlin ___ we met.",
+                  "options": [
+                    "that",
+                    "where",
+                    "when"
+                  ],
+                  "correct": 0,
+                  "explanation": "Cleft: It was ... that."
+                },
+                {
+                  "question": "Only after the meeting ___ the problem.",
+                  "options": [
+                    "did we understand",
+                    "we understood",
+                    "we did understand"
+                  ],
+                  "correct": 0,
+                  "explanation": "Only after + inversion."
+                },
+                {
+                  "question": "The more we practise, ___ we become.",
+                  "options": [
+                    "the more confident",
+                    "the confident",
+                    "more confident"
+                  ],
+                  "correct": 0,
+                  "explanation": "the more..., the more..."
+                },
+                {
+                  "question": "So complex ___ that no one could solve it.",
+                  "options": [
+                    "was the problem",
+                    "the problem was",
+                    "did the problem"
+                  ],
+                  "correct": 0,
+                  "explanation": "So + adjective + inversion."
+                },
+                {
+                  "question": "What matters is not speed ___ consistency.",
+                  "options": [
+                    "but",
+                    "and",
+                    "or"
+                  ],
+                  "correct": 0,
+                  "explanation": "not ... but ..."
+                }
+              ]
+            },
+            {
+              "type": "practice_write",
+              "nav_label": "Письмо",
+              "eyebrow": "04 · YOUR TURN",
+              "title": "Собственный ответ",
+              "prompt": "Напиши эссе о скорости и регулярности: одна inversion, одна cleft sentence.",
+              "brief": "Следуй чек-листу; проверь смысл, а не только форму.",
+              "min_words": 90,
+              "max_words": 200,
+              "constraints": [
+                "По чек-листу",
+                "Язык урока",
+                "Проверь смысл"
+              ],
+              "suggestions": [
+                "In my experience ...",
+                "One example is ...",
+                "I would say ...",
+                "This matters because ..."
+              ],
+              "checklist": [
+                "Есть вступление и пример.",
+                "Есть минимум две конструкции урока.",
+                "Есть вывод."
+              ],
+              "placeholder": "Start here ...",
+              "save_label": "Сохранить работу",
+              "restore_hint": "Черновик хранится в этом браузере."
+            },
+            {
+              "type": "theory",
+              "nav_label": "Итог",
+              "eyebrow": "LAST · TAKEAWAY",
+              "title": "Что забрать с собой",
+              "terminal_label": "summary.txt",
+              "rule_lines": [],
+              "formulas": [],
+              "mistakes": [],
+              "tip": "Перепиши абзац, убрав лишнюю инверсию.",
+              "key_phrases": [
+                {
+                  "original": "Not only...",
+                  "translation": "Не только...",
+                  "note": "Акцент"
+                },
+                {
+                  "original": "What matters is...",
+                  "translation": "Важно то...",
+                  "note": "Cleft"
+                },
+                {
+                  "original": "Had I known...",
+                  "translation": "Если бы я знал...",
+                  "note": "Инверсия"
+                }
+              ],
+              "content": "Inversion и cleft — инструменты акцента, не украшение."
+            }
+          ],
+          "catalog_visible": true
         }
       ],
       "stories": [
@@ -1615,24 +4073,6 @@
           "text": "<p>The house had been empty for eleven months when Clara finally came back. It stood at the end of a quiet <span class=\"vocab\" data-translation=\"район\" data-pos=\"существительное\">neighbourhood</span>, behind a garden that had become more wild than remembered. The <span class=\"vocab\" data-translation=\"знакомый\" data-pos=\"прилагательное\">familiar</span> yellow door was still there, though the paint had begun to peel around the edges.</p><p>She had <span class=\"vocab\" data-translation=\"унаследовала\" data-pos=\"глагол\">inherited</span> the house from her grandmother in the spring. Since then, she had found a hundred reasons not to visit. The <span class=\"vocab\" data-translation=\"ремонт\" data-pos=\"существительное\">renovation</span> would cost money. The memories would cost more. But the estate agent needed an answer by Friday, and Clara could not sell a place she had not entered.</p><p>She <span class=\"vocab\" data-translation=\"колебалась\" data-pos=\"глагол\">hesitated</span> on the doorstep. The key was cold in her hand. Inside, the <span class=\"vocab\" data-translation=\"коридор\" data-pos=\"существительное\">hallway</span> smelled of dust and lavender. Nothing had moved. The same clock hung above the stairs, stopped at ten past four. The same <span class=\"vocab\" data-translation=\"обои\" data-pos=\"существительное\">wallpaper</span> curled in the corners, pale blue with tiny birds.</p><p>Clara walked through the rooms slowly. In the kitchen, she found a cup with a chip on the rim. In the living room, a book lay open on the arm of a chair, as if her grandmother had just gone to make tea. The house felt <span class=\"vocab\" data-translation=\"отсутствующий; отсутствует\" data-pos=\"прилагательное\">absent</span> and present at the same time.</p><p>Upstairs, the small bedroom was full of boxes. Clara had packed them years ago, when her grandmother moved into the care home. She opened one and found her old school notebooks, a dried flower, and a photograph of herself at twelve, standing in front of the yellow door. She had forgotten that photo. She had forgotten how happy she looked.</p><p>Someone knocked gently on the front door. It was Mrs. Bell from next door, older now, carrying a plate of biscuits as if no time had passed. “I thought I saw a light,” she said. “I'm glad you came back.”</p><p>They sat in the kitchen, and Mrs. Bell talked about the <span class=\"vocab\" data-translation=\"соседство; соседи\" data-pos=\"существительное\">neighbourhood</span>: the tree that had fallen in the storm, the family who had moved in across the road, the cat that still slept on the yellow step. “Your grandmother used to say this house was a place for second chances,” she said.</p><p>Clara looked around the room. It was <span class=\"vocab\" data-translation=\"обычный\" data-pos=\"прилагательное\">ordinary</span> — a table, two chairs, a window with a cracked pane. And yet she felt something move inside her. Not grief exactly. Something closer to <span class=\"vocab\" data-translation=\"признание; осознание\" data-pos=\"существительное\">recognition</span>.</p><p>After Mrs. Bell left, Clara opened all the curtains. She wrote a list: repair the roof, paint the door, sort the <span class=\"vocab\" data-translation=\"вещи\" data-pos=\"существительное\">belongings</span>, decide. The last word stayed on the page longer than the others. She did not have <span class=\"vocab\" data-translation=\"разрешение\" data-pos=\"существительное\">permission</span> to keep the past exactly as it was. Nobody did. But perhaps she could keep the house and change what happened inside it.</p><p>On Friday, she called the estate agent. “I'm not selling,” she said. The words came out before she could <span class=\"vocab\" data-translation=\"передумать; изменить решение\" data-pos=\"глагол\">reconsider</span>. That evening, she sat on the floor of the empty living room with a cup of tea and listened to the <span class=\"vocab\" data-translation=\"тишина\" data-pos=\"существительное\">silence</span>. It was not uncomfortable. It was full of <span class=\"vocab\" data-translation=\"память\" data-pos=\"существительное\">memory</span>, but also of space.</p><p>The yellow door would need repainting before winter. Clara chose a slightly brighter shade. Some things, she decided, should be allowed to be <span class=\"vocab\" data-translation=\"узнаваемый\" data-pos=\"прилагательное\">recognizable</span> without staying exactly the same. She opened the door and let the evening air in.</p>"
         }
       ],
-      "vocab": []
-    },
-    "tr": {
-      "code": "tr",
-      "label": "Türkçe",
-      "native": "Türkçe",
-      "level": "A1–B1",
-      "lessons": [],
-      "stories": [],
-      "vocab": []
-    },
-    "da": {
-      "code": "da",
-      "label": "Dansk",
-      "native": "Dansk",
-      "level": "A1–B1",
-      "lessons": [],
-      "stories": [],
       "vocab": []
     }
   }

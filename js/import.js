@@ -69,12 +69,15 @@
         return clean;
       }).filter(Boolean);
       if (!blocks.length) return null;
-      return {
+      const base = {
         ...raw,
         id: Number.isFinite(Number(raw.id)) ? Number(raw.id) : fallbackId,
         title: String(raw.title || "Imported lesson"),
         blocks
       };
+      return typeof window.LinguaContent?.normalizeLesson === "function"
+        ? window.LinguaContent.normalizeLesson(base, fallbackId)
+        : base;
     }
 
     function normalizeImportedStory(raw, fallbackId) {

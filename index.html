@@ -1,21 +1,26 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="glass">
+<html lang="ru" data-theme="light">
 <head>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#FAF8F5" />
+  <meta name="theme-color" content="#FDFBF7" />
+  <meta name="color-scheme" content="light dark" />
   <meta name="google-client-id" content="890082377108-ntk8gi1id7utibvc4p9emrrod1oildas.apps.googleusercontent.com" />
   <!-- Cloud Sync: Supabase project for cross-device sync. -->
   <meta name="supabase-url" content="https://zwrptehythksuekxxdih.supabase.co" />
   <meta name="supabase-anon-key" content="sb_publishable_ttebq8FX0aTMnyddhtp3kQ_izHfEB8W" />
-  <meta name="description" content="LINGUA/OS — мультиязычная учебная среда: английский курс, истории, Vocabulary Vault, импорт JSON и Google-профиль." />
-  <title>LINGUA/OS — Language workspace</title>
+  <meta name="description" content="LINGUA/OS — интерактивный английский: короткие уроки, истории с озвучкой, словарь с контекстом и честный прогресс." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="LINGUA/OS — интерактивный английский" />
+  <meta property="og:description" content="Короткие уроки, истории с озвучкой, словарь с контекстом и честный прогресс." />
+  <meta name="twitter:card" content="summary" />
+  <title>LINGUA/OS — интерактивный английский</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=2.39" />
+  <link rel="stylesheet" href="css/style.css?v=2.53" />
   <script>
     // Apply the saved theme before first paint to avoid a flash.
     try {
@@ -109,7 +114,7 @@
           <span class="language-pill-label" id="topbarLanguageLabel">English</span>
           <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
         </button>
-        <span class="sync-pill" id="syncStatus" data-state="local" role="status" aria-live="polite" aria-busy="false" aria-label="Локальный режим" title="Локальный режим">
+        <span class="sync-pill" id="syncStatus" data-state="local" role="status" aria-live="polite" aria-busy="false" tabindex="0" data-tooltip="Локальный режим" aria-label="Локальный режим" title="Локальный режим">
           <span class="sync-emoji" id="syncEmoji" aria-hidden="true">⚪</span>
           <span class="sync-label" id="syncLabel">Локальный режим</span>
         </span>
@@ -152,21 +157,22 @@
     <nav class="sidebar-nav">
       <div class="sidebar-group">
         <div class="sidebar-group-label" data-i18n="nav_group_learn">Учиться</div>
-        <button class="sidebar-link is-active" type="button" data-app-section="home" aria-current="page"><span aria-hidden="true">🏠</span><span data-i18n="nav_home">Главная</span></button>
-        <button class="sidebar-link" type="button" data-app-section="lessons"><span aria-hidden="true">📚</span><span data-i18n="nav_lessons">Уроки</span></button>
-        <button class="sidebar-link" type="button" data-app-section="practice"><span aria-hidden="true">🔁</span><span data-i18n="nav_practice">Практика и повторение</span></button>
-        <button class="sidebar-link" type="button" data-app-section="vocabulary"><span aria-hidden="true">📖</span><span data-i18n="nav_my_vocabulary">Мой словарь</span></button>
+        <button class="sidebar-link is-active" type="button" data-app-section="home" aria-current="page" data-i18n-aria="nav_home"><span aria-hidden="true">🏠</span><span data-i18n="nav_home">Главная</span></button>
+        <button class="sidebar-link" type="button" data-app-section="lessons" data-i18n-aria="nav_lessons"><span aria-hidden="true">📚</span><span data-i18n="nav_lessons">Уроки</span></button>
+        <button class="sidebar-link" type="button" data-app-section="market" data-i18n-aria="market_title"><span aria-hidden="true">🗂️</span><span data-i18n="market_title">Каталог уроков</span></button>
+        <button class="sidebar-link" type="button" data-app-section="practice" data-i18n-aria="nav_practice"><span aria-hidden="true">🔁</span><span data-i18n="nav_practice">Практика и повторение</span></button>
+        <button class="sidebar-link" type="button" data-app-section="vocabulary" data-i18n-aria="nav_my_vocabulary"><span aria-hidden="true">📖</span><span data-i18n="nav_my_vocabulary">Мой словарь</span></button>
       </div>
       <div class="sidebar-group">
         <div class="sidebar-group-label" data-i18n="nav_group_tools">Инструменты</div>
-        <button class="sidebar-link" type="button" data-create-lesson><span aria-hidden="true">✏️</span><span data-i18n="builder_create_lesson">Создать урок</span></button>
-        <button class="sidebar-link" type="button" data-open-import data-advanced-only><span aria-hidden="true">📥</span><span data-i18n="import_json">Импорт</span></button>
-        <button class="sidebar-link" type="button" data-open-ai-studio data-advanced-only><span aria-hidden="true">✨</span><span data-i18n="nav_ai_studio">ИИ-студия</span></button>
-        <button class="sidebar-link" type="button" data-sidebar-settings><span aria-hidden="true">⚙️</span><span data-i18n="settings">Настройки</span></button>
+        <button class="sidebar-link" type="button" data-create-lesson data-i18n-aria="builder_create_lesson"><span aria-hidden="true">✏️</span><span data-i18n="builder_create_lesson">Создать урок</span></button>
+        <button class="sidebar-link" type="button" data-open-import data-advanced-only data-i18n-aria="import_json"><span aria-hidden="true">📥</span><span data-i18n="import_json">Импорт</span></button>
+        <button class="sidebar-link" type="button" data-open-ai-studio data-advanced-only data-i18n-aria="nav_ai_studio"><span aria-hidden="true">✨</span><span data-i18n="nav_ai_studio">ИИ-студия</span></button>
+        <button class="sidebar-link" type="button" data-sidebar-settings data-i18n-aria="settings"><span aria-hidden="true">⚙️</span><span data-i18n="settings">Настройки</span></button>
       </div>
       <div class="sidebar-group">
         <div class="sidebar-group-label" data-i18n="nav_group_progress">Прогресс</div>
-        <button class="sidebar-link" type="button" data-app-section="progress"><span aria-hidden="true">📈</span><span data-i18n="nav_progress">Мой прогресс</span></button>
+        <button class="sidebar-link" type="button" data-app-section="progress" data-i18n-aria="nav_progress"><span aria-hidden="true">📈</span><span data-i18n="nav_progress">Мой прогресс</span></button>
       </div>
     </nav>
     <p class="sidebar-note" data-i18n="sidebar_note">Данные хранятся на этом устройстве. Синхронизация — по желанию.</p>
@@ -174,10 +180,10 @@
 
   <nav class="mobile-nav" aria-label="LINGUA/OS">
     <button class="mobile-nav-link is-active" type="button" data-app-section="home"><span aria-hidden="true">🏠</span><span data-i18n="nav_home">Главная</span></button>
-    <button class="mobile-nav-link" type="button" data-app-section="lessons"><span aria-hidden="true">📚</span><span data-i18n="nav_lessons">Уроки</span></button>
+    <button class="mobile-nav-link" type="button" data-app-section="lessons" data-i18n-aria="nav_lessons"><span aria-hidden="true">📚</span><span data-i18n="nav_lessons">Уроки</span></button>
     <button class="mobile-nav-link" type="button" data-app-section="practice"><span aria-hidden="true">🔁</span><span data-i18n="nav_practice_short">Практика</span></button>
     <button class="mobile-nav-link" type="button" data-app-section="vocabulary"><span aria-hidden="true">📖</span><span data-i18n="nav_vocab_short">Словарь</span></button>
-    <button class="mobile-nav-link" type="button" data-app-section="progress"><span aria-hidden="true">📈</span><span data-i18n="nav_progress">Прогресс</span></button>
+    <button class="mobile-nav-link" type="button" data-app-section="progress" data-i18n-aria="nav_progress"><span aria-hidden="true">📈</span><span data-i18n="nav_progress">Прогресс</span></button>
   </nav>
 
   <main id="app">
@@ -237,6 +243,10 @@
     <div class="translation-context">
       <span>в контексте</span>
       <p id="translationContext"></p>
+    </div>
+    <div class="translation-actions">
+      <span class="translation-vocab-status" id="translationVocabStatus" aria-live="polite" hidden></span>
+      <button class="btn btn-primary" id="translationAdd" type="button">+ Добавить в словарь</button>
     </div>
   </aside>
 
@@ -397,11 +407,6 @@
               <span class="lang-copy"><strong>English</strong><small>5 уроков · 2 истории</small></span>
               <span class="lang-check" aria-hidden="true">✓</span>
             </button>
-            <button class="language-option" type="button" data-app-language="tr" aria-pressed="false">
-              <span class="lang-code">TR</span>
-              <span class="lang-copy"><strong>Türkçe</strong><small>Пустой старт · импорт контента</small></span>
-              <span class="lang-check" aria-hidden="true">✓</span>
-            </button>
             <button class="language-option" type="button" data-app-language="da" aria-pressed="false">
               <span class="lang-code">DA</span>
               <span class="lang-copy"><strong>Dansk</strong><small>Пустой старт · импорт контента</small></span>
@@ -415,45 +420,9 @@
           </div>
         </section>
 
-        <section class="settings-section" data-settings-group="api" aria-labelledby="geminiSettingLabel">
-          <div class="settings-section-head">
-            <span id="geminiSettingLabel" data-i18n="gemini_title">Google Gemini API</span>
-            <span class="settings-hint">AI / API</span>
-          </div>
-          <p class="settings-help" data-i18n="gemini_hint">Ключ хранится только в этом браузере и не отправляется в облако.</p>
-          <div class="gemini-field">
-            <input id="geminiKeyInput" type="password" spellcheck="false" autocomplete="off" data-i18n-placeholder="gemini_placeholder" aria-label="Gemini API Key" placeholder="Вставь Gemini API Key" />
-            <button class="icon-btn gemini-toggle" id="geminiToggle" type="button" data-i18n-aria="show" aria-label="Показать ключ"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg></button>
-          </div>
-          <div class="gemini-actions">
-            <button class="btn btn-quiet" id="geminiTest" type="button" data-i18n="check_key">Проверить ключ</button>
-            <span class="gemini-status" id="geminiStatus" aria-live="polite"></span>
-          </div>
-
-          <div class="gemini-model-section">
-            <div class="gemini-model-head">
-              <span data-i18n="gemini_model_label">Модель Gemini</span>
-              <button class="gemini-model-refresh" id="geminiModelRefresh" type="button" data-i18n="gemini_model_refresh">Обновить список</button>
-            </div>
-            <div class="gemini-model-select">
-              <button class="gemini-model-trigger" id="geminiModelTrigger" type="button" aria-haspopup="listbox" aria-expanded="false" data-i18n-aria="gemini_model_label" aria-label="Модель Gemini">
-                <span id="geminiModelCurrent">—</span>
-                <span class="gemini-model-chevron" aria-hidden="true">⌄</span>
-              </button>
-              <div class="gemini-model-menu" id="geminiModelMenu" role="listbox" hidden></div>
-            </div>
-            <p class="gemini-model-status" id="geminiModelStatus" aria-live="polite"></p>
-            <div class="gemini-fallback" id="geminiFallbackNotice" hidden>
-              <span id="geminiFallbackText"></span>
-              <button class="btn btn-quiet" id="geminiMakePrimary" type="button" data-i18n="gemini_make_primary">Сделать основной</button>
-            </div>
-          </div>
-        </section>
-
         <section class="settings-section" data-settings-group="api" aria-labelledby="aiProviderSettingLabel">
           <div class="settings-section-head">
-            <span id="aiProviderSettingLabel" data-i18n="ai_provider_title">ИИ-провайдер</span>
-            <span class="settings-hint">MULTI / API</span>
+            <span id="aiProviderSettingLabel" data-i18n="ai_provider_title">ИИ-провайдер (необязательно)</span>
           </div>
           <p class="settings-help" data-i18n="ai_provider_hint">Основной и резервный сервис для генерации и ИИ-Разбора.</p>
           <div class="ai-provider-cards" id="aiProviderCards"></div>
@@ -512,11 +481,6 @@
             <span class="lang-copy"><strong>English</strong><small>5 уроков · 2 истории · базовый курс</small></span>
             <span class="lang-check" aria-hidden="true">✓</span>
           </button>
-          <button class="language-option" type="button" data-learning-language="tr" aria-pressed="false">
-            <span class="lang-code">TR</span>
-            <span class="lang-copy"><strong>Türkçe</strong><small>Пустое пространство · наполни импортом</small></span>
-            <span class="lang-check" aria-hidden="true">✓</span>
-          </button>
           <button class="language-option" type="button" data-learning-language="da" aria-pressed="false">
             <span class="lang-code">DA</span>
             <span class="lang-copy"><strong>Dansk</strong><small>Пустое пространство · наполни импортом</small></span>
@@ -546,6 +510,7 @@
       </header>
       <form class="course-body" id="courseForm">
         <p class="course-lead" data-i18n="language_note">Новый курс начинается с пустых массивов. Наполни его через Import JSON — данные сохранятся локально и в облаке.</p>
+        <div class="course-presets" id="coursePresets" aria-label="Готовые пустые курсы"></div>
         <label class="course-field">
           <span data-i18n="course_name">Название языка</span>
           <input id="courseName" type="text" maxlength="48" autocomplete="off" required data-i18n-placeholder="course_name_placeholder" placeholder="Например, Español / Испанский" />
@@ -655,6 +620,21 @@
     </div>
   </dialog>
 
+  <dialog class="story-editor-modal" id="storyEditorModal" aria-labelledby="storyEditorTitle">
+    <div class="word-panel">
+      <header class="word-head">
+        <div><span class="settings-kicker">STORY / NEW</span><h2 id="storyEditorTitle" data-i18n="story_new">Новая история</h2></div>
+        <button class="icon-btn" id="storyEditorClose" type="button" data-i18n-aria="close" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+      </header>
+      <form class="word-form" id="storyEditorForm">
+        <label class="word-field"><span data-i18n="story_title">Название</span><input id="storyEditorTitleInput" type="text" maxlength="120" required autocomplete="off" /></label>
+        <label class="word-field"><span data-i18n="level">Уровень</span><select id="storyEditorLevel"><option>A1</option><option>A2</option><option selected>B1</option><option>B2</option><option>C1</option></select></label>
+        <label class="word-field"><span data-i18n="story_text">Текст истории</span><textarea id="storyEditorText" rows="12" maxlength="12000" required></textarea></label>
+        <div class="word-actions"><button class="btn btn-quiet" id="storyEditorCancel" type="button" data-i18n="cancel">Отмена</button><button class="btn btn-primary" type="submit" data-i18n="story_save">Сохранить историю</button></div>
+      </form>
+    </div>
+  </dialog>
+
   <dialog class="word-modal" id="wordEditorModal" aria-labelledby="wordEditorTitle">
     <div class="word-panel">
       <header class="word-head">
@@ -760,7 +740,7 @@
         <button class="btn btn-quiet" type="button" data-onboarding-action="skip" data-i18n="onboarding_skip">Пропустить</button>
         <button class="btn btn-secondary" type="button" data-onboarding-action="back" data-i18n="onboarding_back" hidden>Назад</button>
         <button class="btn btn-primary" type="button" data-onboarding-action="next" data-i18n="onboarding_next">Дальше</button>
-        <a class="btn btn-secondary" href="#lesson-1" data-onboarding-action="demo" data-i18n="onboarding_demo" hidden>Открыть демо-урок</a>
+        <a class="btn btn-secondary" href="#lesson-101" data-onboarding-action="demo" data-i18n="onboarding_demo" hidden>Открыть демо-урок</a>
         <button class="btn btn-quiet" type="button" data-onboarding-action="login" data-i18n="onboarding_login" hidden>Войти, чтобы сохранить прогресс</button>
       </footer>
     </div>
@@ -988,6 +968,10 @@
         </button>
       </header>
       <div class="builder-start-options">
+        <button class="builder-start-option" type="button" data-create-market>
+          <span class="builder-start-icon" aria-hidden="true"><svg class="icon"><use href="#i-book"></use></svg></span>
+          <span><strong data-i18n="market_title">Базовые уроки</strong><small data-i18n="market_add">Добавить в курс</small></span>
+        </button>
         <button class="builder-start-option" type="button" data-create-with-ai>
           <span class="builder-start-icon" aria-hidden="true"><svg class="icon"><use href="#i-spark"></use></svg></span>
           <span><strong data-i18n="builder_create_ai">С помощью ИИ</strong><small data-i18n="builder_create_ai_hint">AI Studio откроется с текущим курсом и типом «Урок».</small></span>
@@ -1028,8 +1012,11 @@
     <div class="gloss-panel">
       <div class="gloss-kicker">GLOSSARY / WORD</div>
       <h3 id="glossWord"></h3>
+      <span class="gloss-label" data-i18n="gloss_dictionary">Словарное значение</span>
       <p class="gloss-translation" id="glossTranslation"></p>
+      <span class="gloss-label" data-i18n="gloss_context">В контексте</span>
       <p class="gloss-explanation" id="glossExplanation"></p>
+      <p class="gloss-status" id="glossStatus" hidden></p>
       <div class="gloss-actions">
         <button class="btn btn-primary" id="glossAdd" type="button"></button>
         <button class="btn btn-quiet" id="glossClose" type="button"></button>
@@ -1039,23 +1026,25 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/config.js?v=2.39"></script>
-  <script src="js/data-default.js?v=2.39"></script>
-  <script src="js/state.js?v=2.39"></script>
-  <script src="js/dom.js?v=2.39"></script>
-  <script src="js/helpers.js?v=2.39"></script>
-  <script src="js/sync.js?v=2.39"></script>
-  <script src="js/auth.js?v=2.39"></script>
-  <script src="js/ai-providers.js?v=2.39"></script>
-  <script src="js/prompts.js?v=2.39"></script>
-  <script src="js/ai-studio.js?v=2.39"></script>
-  <script src="js/ui-settings.js?v=2.39"></script>
-  <script src="js/vocab.js?v=2.39"></script>
-  <script src="js/stories.js?v=2.39"></script>
-  <script src="js/lessons.js?v=2.39"></script>
-  <script src="js/import.js?v=2.39"></script>
-  <script src="js/builder.js?v=2.39"></script>
-  <script src="js/app.js?v=2.39"></script>
+  <script src="js/config.js?v=2.53"></script>
+  <script src="js/data-default.js?v=2.53"></script>
+  <script src="js/content-schema.js?v=2.53"></script>
+  <script src="js/state.js?v=2.53"></script>
+  <script src="js/dom.js?v=2.53"></script>
+  <script src="js/helpers.js?v=2.53"></script>
+  <script src="js/sync.js?v=2.53"></script>
+  <script src="js/auth.js?v=2.53"></script>
+  <script src="js/ai-providers.js?v=2.53"></script>
+  <script src="js/prompts.js?v=2.53"></script>
+  <script src="js/ai-studio.js?v=2.53"></script>
+  <script src="js/ui-settings.js?v=2.53"></script>
+  <script src="js/vocab.js?v=2.53"></script>
+  <script src="js/stories.js?v=2.53"></script>
+  <script src="js/lessons.js?v=2.53"></script>
+  <script src="js/import.js?v=2.53"></script>
+  <script src="js/builder.js?v=2.53"></script>
+  <script src="js/market.js?v=2.53"></script>
+  <script src="js/app.js?v=2.53"></script>
   <script src="js/reveal.js" defer></script>
 </body>
 </html>

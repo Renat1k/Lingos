@@ -34,10 +34,17 @@
 
     function readSidebarCollapsed() {
       try {
-        return window.localStorage.getItem(SIDEBAR_COLLAPSED_KEY) === "true";
+        const stored = window.localStorage.getItem(SIDEBAR_COLLAPSED_KEY);
+        return stored === null ? null : stored === "true";
       } catch (error) {
-        return false;
+        return null;
       }
+    }
+
+    function applySidebarRouteState() {
+      const stored = readSidebarCollapsed();
+      const collapsed = stored === null ? (state.view === "lesson" || state.view === "story") : stored;
+      setSidebarCollapsed(collapsed, { persist: false });
     }
 
     function setSidebarCollapsed(collapsed, options = {}) {
@@ -58,7 +65,16 @@
 
     function setActiveAppSection(section) {
       document.body.classList.toggle("focus-mode", state.view === "lesson");
+      if (state.view !== "lesson") document.body.classList.remove("block-reader");
+      applySidebarRouteState();
       document.querySelectorAll("[data-app-section]").forEach((button) => {
+        // The sidebar logo is a home link, not a nav row: it stays clickable
+        // but never takes the active-state surface of the current section.
+        if (button.classList.contains("sidebar-brand")) {
+          button.classList.remove("is-active");
+          button.removeAttribute("aria-current");
+          return;
+        }
         const active = button.dataset.appSection === section;
         button.classList.toggle("is-active", active);
         if (active) button.setAttribute("aria-current", "page");
@@ -66,7 +82,7 @@
       });
     }
 
-    setSidebarCollapsed(readSidebarCollapsed(), { persist: false });
+    setSidebarCollapsed(readSidebarCollapsed() ?? false, { persist: false });
 
     document.getElementById("sidebarToggle")?.addEventListener("click", () => {
       setSidebarCollapsed(!document.body.classList.contains("sidebar-collapsed"));
@@ -76,6 +92,7 @@
       const targets = {
         home: "#home",
         lessons: "#dashboard",
+        market: "#market",
         practice: "#practice",
         vocabulary: "#vocabulary",
         progress: "#progress"
@@ -84,6 +101,7 @@
       if (window.location.hash === target) {
         if (section === "home") renderHome();
         else if (section === "lessons") renderDashboard();
+        else if (section === "market" && typeof renderMarket === "function") renderMarket();
         else if (section === "practice") renderPracticeHub();
         else if (section === "vocabulary") renderVocabularyHub();
         else renderProgressHub();
@@ -196,6 +214,8 @@
       return [...map.entries()].filter(([id, entry]) => {
         const item = entry.item;
         if (item.is_hidden) return false;
+        // Catalog-only lessons are counted in the catalog, not in the course.
+        if (type === "lesson" && item.catalog_only) return false;
         if (courseContentHidden(type, id, code, entry.builtin)) return false;
         if (courseContentDeleted(type, id, code, item.updated_at)) return false;
         return true;
@@ -213,7 +233,7 @@
 
     function languageCounts(code) {
       const stats = getCourseDisplayStats(code);
-      return `${stats.lessons} ${t("nav_course").toLowerCase()} · ${stats.stories} ${t("nav_stories").toLowerCase()}`;
+      return `${stats.lessons} ${t("nav_lessons").toLowerCase()} · ${stats.stories} ${t("nav_stories").toLowerCase()}`;
     }
 
     function isBuiltinLanguage(code) {
@@ -345,14 +365,20 @@
       if (languageModal?.open) closeLanguageModal();
 
       if (navigate) {
-        const onDashboardView = state.view === "dashboard" || !window.location.hash || window.location.hash === "#dashboard";
-        if (onDashboardView) {
-          if (window.location.hash !== "#dashboard") {
-            window.history.replaceState(null, "", "#dashboard");
-          }
-          renderDashboard();
+        const keepView = ["vocabulary", "stories", "practice", "progress", "home", "market"].includes(state.view);
+        if (keepView) {
+          if (state.view === "market" && typeof renderMarket === "function") renderMarket();
+          else rerenderCurrentView();
         } else {
-          window.location.hash = "#dashboard";
+          const onDashboardView = state.view === "dashboard" || !window.location.hash || window.location.hash === "#dashboard";
+          if (onDashboardView) {
+            if (window.location.hash !== "#dashboard") {
+              window.history.replaceState(null, "", "#dashboard");
+            }
+            renderDashboard();
+          } else {
+            window.location.hash = "#dashboard";
+          }
         }
       }
       if (changed) showToast(`${t("language")}: ${languageLabel(language)}`, "info");
@@ -395,6 +421,14 @@
       });
     }
 
+    function renderCoursePresets() {
+      const host = document.getElementById("coursePresets");
+      if (!host) return;
+      host.innerHTML = `<span class="course-presets-label">Готовые курсы</span><div class="course-preset-list">${[
+        ["English", "GB"], ["Español", "ES"], ["Deutsch", "DE"], ["Français", "FR"], ["Italiano", "IT"]
+      ].map(([label, code]) => `<button class="course-preset" type="button" data-course-preset="${code}" data-course-preset-label="${escapeHtml(label)}">${renderFlag(code)} ${escapeHtml(label)}</button>`).join("")}<button class="course-preset is-custom" type="button" data-course-preset-custom>Создать свой</button></div>`;
+    }
+
     function renderCourseFlagOptions(query) {
       if (!courseFlagGrid) return;
       const search = String(query || "").trim().toLocaleLowerCase();
@@ -403,7 +437,8 @@
         const haystack = `${option.code} ${option.lang} ${flagDisplayName(option)} ${flagNativeName(option)} ${flagEmoji(option.code)}`.toLocaleLowerCase();
         return haystack.includes(search);
       });
-      courseFlagGrid.innerHTML = options.map((option) => {
+      const blank = `<button class="course-flag is-blank" type="button" role="option" data-course-flag-code="" aria-selected="${!state.courseFlagDraft?.countryCode}" title="Без флага"><span class="course-flag-blank" aria-hidden="true"></span><span class="course-flag-label">Без флага</span></button>`;
+      courseFlagGrid.innerHTML = blank + options.map((option) => {
         const label = flagDisplayName(option);
         return `
           <button class="course-flag" type="button" role="option" data-course-flag-code="${option.code}" aria-selected="false" title="${escapeHtml(label)}">
@@ -417,6 +452,12 @@
     }
 
     function selectCourseFlag(countryCode) {
+      if (!countryCode) {
+        state.courseFlagDraft = { countryCode: "", lang: "", flag: "", label: "", custom: false };
+        courseName.value = "";
+        syncCourseFlagSelection();
+        return;
+      }
       const option = FLAG_OPTIONS.find((item) => item.code === countryCode);
       if (!option) return;
       state.courseFlagDraft = {
@@ -427,6 +468,7 @@
         custom: false
       };
       courseCustomFlag.value = "";
+      courseName.value = flagDisplayName(option);
       syncCourseFlagSelection();
     }
 
@@ -458,14 +500,9 @@
       courseName.value = "";
       courseFlagSearch.value = "";
       courseCustomFlag.value = "";
-      state.courseFlagDraft = {
-        countryCode: "ES",
-        lang: "es",
-        flag: flagEmoji("ES"),
-        label: flagDisplayName(FLAG_OPTIONS[0]),
-        custom: false
-      };
+      state.courseFlagDraft = { countryCode: "", lang: "", flag: "", label: "", custom: false };
       renderCourseFlagOptions("");
+      renderCoursePresets();
       if (!courseModal.open) {
         if (typeof courseModal.showModal === "function") courseModal.showModal();
         else courseModal.setAttribute("open", "");
@@ -518,6 +555,7 @@
       const customLanguages = loadCustomLanguages();
       customLanguages.push({
         code,
+        lang: String(draft.lang || "").trim(),
         label,
         native: label,
         flag,
@@ -535,6 +573,7 @@
       if (!LANGUAGE_CODES.includes(code)) LANGUAGE_CODES.push(code);
       state.languagePacks[code] = {
         code,
+        lang: String(draft.lang || "").trim(),
         label,
         native: label,
         flag,
@@ -561,6 +600,7 @@
       const existing = list.find((item) => item.code === code);
       const next = {
         code,
+        lang: existing?.lang || pack.lang || "",
         label: existing?.label || pack.label || meta.label || code.toUpperCase(),
         native: existing?.native || pack.native || meta.native || code.toUpperCase(),
         flag: existing?.flag || pack.flag || meta.flag || "🌐",
@@ -747,6 +787,7 @@
       else if (state.view === "practice") renderPracticeHub();
       else if (state.view === "progress") renderProgressHub();
       else if (state.view === "dashboard") renderDashboard();
+      else if (state.view === "market" && typeof renderMarket === "function") renderMarket();
       else if (state.view === "stories") renderStoriesHub();
       else if (state.view === "vocabulary") renderVocabularyHub();
       else if (state.view === "lesson" && state.lessonId) {
@@ -783,6 +824,12 @@
           renderStory(story);
           return;
         }
+      }
+
+      if (hash === "#market") {
+        if (!force && state.view === "market") return;
+        if (typeof renderMarket === "function") renderMarket();
+        return;
       }
 
       if (hash === "#stories") {
@@ -858,6 +905,16 @@
         </button>`).join("");
     }
 
+
+    function updateOnboardingDemoLink() {
+      const demo = document.querySelector('[data-onboarding-action="demo"]');
+      if (!demo) return;
+      const pack = state.languagePacks?.[onboardingLanguage];
+      const first = (Array.isArray(pack?.lessons) ? pack.lessons : []).find((lesson) => lesson.catalog_visible !== false && !lesson.catalog_only);
+      demo.href = first ? `#lesson-${Number(first.id)}` : "#dashboard";
+      demo.hidden = onboardingStep !== 4 || !first;
+    }
+
     function setOnboardingStep(stepIndex) {
       onboardingStep = Math.max(1, Math.min(4, Number(stepIndex) || 1));
       document.querySelectorAll("[data-onboarding-step]").forEach((step) => {
@@ -867,8 +924,7 @@
       if (next) next.textContent = onboardingStep === 4 ? t("onboarding_finish") : t("onboarding_next");
       const back = document.querySelector('[data-onboarding-action="back"]');
       if (back) back.hidden = onboardingStep === 1;
-      const demo = document.querySelector('[data-onboarding-action="demo"]');
-      if (demo) demo.hidden = onboardingStep !== 4;
+      updateOnboardingDemoLink();
       const login = document.querySelector('[data-onboarding-action="login"]');
       if (login) login.hidden = onboardingStep !== 4;
     }
@@ -1179,6 +1235,16 @@
         openCourseModal();
         return;
       }
+      const preset = event.target.closest("[data-course-preset]");
+      if (preset) {
+        selectCourseFlag(preset.dataset.coursePreset);
+        courseName.value = preset.dataset.coursePresetLabel || courseName.value;
+        return;
+      }
+      if (event.target.closest("[data-course-preset-custom]")) {
+        courseName.focus({ preventScroll: true });
+        return;
+      }
 
       const languageFilterButton = event.target.closest("[data-language-filter]");
       if (languageFilterButton) {
@@ -1227,7 +1293,7 @@
       const sectionButton = event.target.closest("[data-section-link]");
       if (sectionButton) {
         const section = sectionButton.dataset.sectionLink;
-        const target = section === "stories" ? "#stories" : section === "vocabulary" ? "#vocabulary" : "#dashboard";
+        const target = section === "stories" ? "#stories" : section === "vocabulary" ? "#vocabulary" : section === "market" ? "#market" : "#dashboard";
         if (window.location.hash === target) scrollToTopInstant();
         else window.location.hash = target;
         return;
@@ -1347,14 +1413,20 @@
       }
     });
 
-    geminiKeyInput.addEventListener("input", () => saveGeminiKey(geminiKeyInput.value));
-    geminiToggle.addEventListener("click", () => {
-      const show = geminiKeyInput.type === "password";
-      geminiKeyInput.type = show ? "text" : "password";
-      geminiToggle.textContent = show ? "🙈" : "👁";
-      geminiToggle.setAttribute("aria-label", t(show ? "hide" : "show"));
-    });
-    geminiTest.addEventListener("click", testGeminiKey);
+    // The Gemini key/model live in the AI provider card now; keep these hooks
+    // null-safe in case an older markup without the legacy block is used.
+    if (geminiKeyInput) {
+      geminiKeyInput.addEventListener("input", () => saveGeminiKey(geminiKeyInput.value));
+    }
+    if (geminiToggle && geminiKeyInput) {
+      geminiToggle.addEventListener("click", () => {
+        const show = geminiKeyInput.type === "password";
+        geminiKeyInput.type = show ? "text" : "password";
+        geminiToggle.textContent = show ? "🙈" : "👁";
+        geminiToggle.setAttribute("aria-label", t(show ? "hide" : "show"));
+      });
+    }
+    if (geminiTest) geminiTest.addEventListener("click", testGeminiKey);
 
     topbarLevel.addEventListener("click", openLanguageModal);
     languageClose.addEventListener("click", closeLanguageModal);
@@ -1481,6 +1553,7 @@
       const onboardingLanguageButton = event.target.closest("[data-onboarding-language]");
       if (onboardingLanguageButton) {
         onboardingLanguage = onboardingLanguageButton.dataset.onboardingLanguage;
+        updateOnboardingDemoLink();
         document.querySelectorAll("[data-onboarding-language]").forEach((button) => {
           const active = button === onboardingLanguageButton;
           button.classList.toggle("is-active", active);
@@ -1545,9 +1618,6 @@
       event.preventDefault();
       event.currentTarget.close();
       state.lastFocus?.focus?.({ preventScroll: true });
-    });
-    document.getElementById("simpleLessonModal")?.addEventListener("click", (event) => {
-      if (event.target.id === "simpleLessonModal") event.currentTarget.close();
     });
 
     document.addEventListener("click", (event) => {

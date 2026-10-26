@@ -1,6 +1,9 @@
-# LINGUA/OS — архитектура (v2.18)
+# LINGUA/OS — архитектура (v2.48)
 
 Статическое приложение без сборщика: классические `<script>`, общий global scope, `"use strict"` в каждом файле.
+
+> Актуальная карта границ, рисков и решений этапа 1: `docs/ARCHITECTURE-AUDIT.md`.
+> Формат каталога уроков: `docs/LESSON_SCHEMA.md`.
 
 ## Файлы
 
@@ -11,6 +14,7 @@
 | `js/config.js` | Константы, storage-ключи, Supabase meta, темы, UI-локали, переводы | `t`, `THEMES`, `UI_TRANSLATIONS`, `LANGUAGE_META` | — |
 | `js/data-default.js` | Встроенный offline-снимок курса и шаблоны импорта | `EMBEDDED_LESSONS_B64`, `IMPORT_TEMPLATES` | — |
 | `js/state.js` | `state`, localStorage, настройки, загрузка языковых пакетов | `readJSON`, `writeJSON`, `loadSettings`, `activateLanguageData` | `config`, `data-default` |
+| `js/content-schema.js` | Чистая схема, нормализация и валидация каталога уроков | `normalizeLesson`, `validateLesson`, `validateCatalog` | — |
 | `js/dom.js` | Ссылки на DOM-элементы | `app`, модалки, поля, topbar | — |
 | `js/helpers.js` | Общие утилиты и форматирование | `escapeHtml`, `icon`, `showToast`, `languageLabel` | `dom` |
 | `js/sync.js` | Supabase sync по `user_id`, merge, статусы | `ensureSupabaseClient`, `pullCloudData`, `pushCloudData` | `config`, `state`, `dom` |
@@ -56,4 +60,3 @@
 - Конфигурация провайдеров: `lingua_ai_provider_*` в localStorage; ключи и baseUrl не попадают в Supabase (`collectCloudPayload`/`applyCloudPayload`).
 - Ключи не пишутся в URL, console, чаты и тексты ошибок; технические детали редактируются.
 - CORS/сетевой отказ браузера распознаётся как отдельный класс ошибки с подсказкой сменить провайдера.
-

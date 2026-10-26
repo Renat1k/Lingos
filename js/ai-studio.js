@@ -1090,10 +1090,15 @@
         const raw = window.localStorage.getItem(aiChatStorageKey(course));
         if (!raw) return empty;
         const parsed = JSON.parse(raw);
+        const emptyTtl = 30 * 60 * 1000;
         const chats = (Array.isArray(parsed?.chats) ? parsed.chats : [])
           .map((chat) => normalizeStoredAiChat(chat, course))
           .filter(Boolean)
+          .filter((chat) => chat.messages.length || Date.now() - new Date(chat.updatedAt || chat.createdAt).getTime() < emptyTtl)
           .slice(0, AI_CHAT_MAX_PER_COURSE);
+        if (chats.length !== (Array.isArray(parsed?.chats) ? parsed.chats.length : 0)) {
+          window.localStorage.setItem(aiChatStorageKey(course), JSON.stringify({ version: 1, activeId: chats.some((chat) => chat.id === parsed?.activeId) ? parsed.activeId : chats[0]?.id || null, chats }));
+        }
         return {
           version: 1,
           activeId: chats.some((chat) => chat.id === parsed?.activeId) ? parsed.activeId : (chats[0]?.id || null),
@@ -2570,9 +2575,6 @@
     });
     document.addEventListener("click", (event) => {
       if (!event.target.closest(".gemini-model-select")) toggleGeminiModelMenu(false);
-      if (event.target.closest("#settingsButton") || event.target.closest('[data-settings-tab="system"]')) {
-        window.setTimeout(() => { if (getGeminiKey()) void refreshGeminiModelPicker(false); }, 80);
-      }
     });
     geminiKeyInput?.addEventListener("change", () => {
       if (getGeminiKey()) void refreshGeminiModelPicker(true);
