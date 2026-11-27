@@ -48,14 +48,26 @@
     }
 
     function applySettings() {
-      const theme = THEME_IDS.includes(state.settings.theme) ? state.settings.theme : "dark";
+      const theme = THEME_IDS.includes(state.settings.theme) ? state.settings.theme : "light";
+      const prevTheme = document.documentElement.dataset.theme;
+      if (prevTheme && prevTheme !== theme) {
+        document.documentElement.classList.add("theme-switching");
+      }
       document.documentElement.dataset.theme = theme;
       document.documentElement.dataset.accent = state.settings.accent === "emerald" ? "emerald" : "blue";
       document.documentElement.dataset.mode = state.settings.mode === "advanced" ? "advanced" : "simple";
       document.body.classList.toggle("font-large", state.settings.font === "large");
+      if (prevTheme && prevTheme !== theme) {
+        void document.documentElement.offsetHeight;
+        window.requestAnimationFrame(() => document.documentElement.classList.remove("theme-switching"));
+      }
       applyStaticTranslations();
       syncSettingsUI();
       updateProfileUI();
+      const quickThemeBtn = document.getElementById("quickThemeToggle");
+      if (quickThemeBtn) {
+        quickThemeBtn.textContent = theme === "dark" ? "☀️" : "🌙";
+      }
       const themeMeta = document.querySelector('meta[name="theme-color"]');
       if (themeMeta) {
         const background = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();

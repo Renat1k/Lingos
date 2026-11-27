@@ -475,7 +475,53 @@
             }
           ],
           "catalog_visible": true,
-          "catalog_only": true
+          "catalog_only": true,
+          "game_exercises": [
+            {
+              "kind": "word_bank",
+              "prompt": "Собери фразу с результатом к настоящему (Present Perfect)",
+              "hint": "«Я уже закончил свой проект»",
+              "sentence": "I have already finished my project",
+              "distractors": [
+                "did",
+                "yesterday"
+              ],
+              "explanation": "Слово already и фокус на результате сейчас → Present Perfect (have finished)."
+            },
+            {
+              "kind": "match_pairs",
+              "prompt": "Соедини маркер времени с нужной грамматикой",
+              "pairs": [
+                {
+                  "en": "yesterday",
+                  "ru": "Past Simple"
+                },
+                {
+                  "en": "just / already",
+                  "ru": "Present Perfect"
+                },
+                {
+                  "en": "in 2021",
+                  "ru": "Точка в прошлом"
+                },
+                {
+                  "en": "since Monday",
+                  "ru": "Связь с настоящим"
+                }
+              ]
+            },
+            {
+              "kind": "fill_blank",
+              "prompt": "Выбери правильное время (есть маркер yesterday!)",
+              "hint": "see → Past Simple",
+              "template": "I ___ Daniel at the station yesterday.",
+              "answers": [
+                "saw"
+              ],
+              "full_sentence": "I saw Daniel at the station yesterday.",
+              "explanation": "Есть точное время yesterday → только Past Simple (saw), не have seen."
+            }
+          ]
         },
         {
           "id": 2,
@@ -770,7 +816,30 @@
             }
           ],
           "catalog_visible": true,
-          "catalog_only": true
+          "catalog_only": true,
+          "game_exercises": [
+            {
+              "kind": "word_bank",
+              "prompt": "Собери фразу с правильными артиклями",
+              "hint": "«Я купил новую книгу; книга очень интересная»",
+              "sentence": "I bought a new book and the book is great",
+              "distractors": [
+                "an"
+              ],
+              "explanation": "Первое упоминание — a new book; повторное конкретное — the book."
+            },
+            {
+              "kind": "fill_blank",
+              "prompt": "Вставь нужный артикль (a / an / the)",
+              "hint": "перед гласным звуком hour → an",
+              "template": "We waited for ___ hour at the airport.",
+              "answers": [
+                "an"
+              ],
+              "full_sentence": "We waited for an hour at the airport.",
+              "explanation": "В слове hour буква h немая, слово начинается с гласного звука → an hour."
+            }
+          ]
         },
         {
           "id": 3,
@@ -1045,7 +1114,31 @@
             }
           ],
           "catalog_visible": true,
-          "catalog_only": true
+          "catalog_only": true,
+          "game_exercises": [
+            {
+              "kind": "word_bank",
+              "prompt": "Собери фразу про действие прямо сейчас",
+              "hint": "«Она сейчас готовится к экзамену»",
+              "sentence": "She is preparing for her exam right now",
+              "distractors": [
+                "prepares",
+                "every"
+              ],
+              "explanation": "Маркер right now → Present Continuous (is preparing)."
+            },
+            {
+              "kind": "fill_blank",
+              "prompt": "Впиши форму для регулярной привычки",
+              "hint": "drink → Present Simple (he/she/it)",
+              "template": "He usually ___ coffee before work.",
+              "answers": [
+                "drinks"
+              ],
+              "full_sentence": "He usually drinks coffee before work.",
+              "explanation": "Привычка (usually) + he → Present Simple с окончанием -s (drinks)."
+            }
+          ]
         },
         {
           "id": 4,
@@ -2372,7 +2465,65 @@
               "content": "Past Simple сообщает, что событие завершено. Не путай V2 в утверждении с базовой формой после did/didn't."
             }
           ],
-          "catalog_visible": true
+          "catalog_visible": true,
+          "game_exercises": [
+            {
+              "kind": "word_bank",
+              "prompt": "Собери фразу о вчерашнем вечере (Past Simple)",
+              "hint": "«Мы ужинали в маленьком кафе вчера вечером»",
+              "sentence": "We had dinner at a small cafe last night",
+              "distractors": [
+                "have",
+                "tomorrow"
+              ],
+              "explanation": "Есть маркер прошлого (last night) → используем Past Simple (had)."
+            },
+            {
+              "kind": "match_pairs",
+              "prompt": "Соедини неправильный глагол в Past Simple с переводом",
+              "pairs": [
+                {
+                  "en": "went",
+                  "ru": "пошёл / поехал"
+                },
+                {
+                  "en": "bought",
+                  "ru": "купил"
+                },
+                {
+                  "en": "told",
+                  "ru": "рассказал"
+                },
+                {
+                  "en": "forgot",
+                  "ru": "забыл"
+                }
+              ]
+            },
+            {
+              "kind": "fill_blank",
+              "prompt": "Впиши правильную форму глагола в Past Simple",
+              "hint": "глагол go → прошедшее время",
+              "template": "Last summer, I ___ to Italy with my best friend.",
+              "answers": [
+                "went"
+              ],
+              "full_sentence": "Last summer, I went to Italy with my best friend.",
+              "explanation": "Go — неправильный глагол: go → went → gone."
+            },
+            {
+              "kind": "listening",
+              "prompt": "Послушай фразу и выбери, что сказал диктор",
+              "audio_text": "I didn't see him at the office yesterday.",
+              "options": [
+                "I didn't see him at the office yesterday.",
+                "I don't see him at the office every day.",
+                "I haven't seen him at the office today."
+              ],
+              "correct": 0,
+              "explanation": "В отрицании Past Simple используем didn't + начальную форму (see)."
+            }
+          ]
         },
         {
           "id": 104,
@@ -2627,7 +2778,65 @@
               "content": "План — be going to, опыт — have/has + V3, сравнение — -er или more. Точная дата в прошлом возвращает Past Simple."
             }
           ],
-          "catalog_visible": true
+          "catalog_visible": true,
+          "game_exercises": [
+            {
+              "kind": "word_bank",
+              "prompt": "Собери фразу о планах на выходные",
+              "hint": "«Я собираюсь навестить родителей в эти выходные»",
+              "sentence": "I am going to visit my parents this weekend",
+              "distractors": [
+                "visited",
+                "will"
+              ],
+              "explanation": "Для заранее решённых планов используем be going to + глагол."
+            },
+            {
+              "kind": "match_pairs",
+              "prompt": "Соедини полезные выражения для сравнения и опыта",
+              "pairs": [
+                {
+                  "en": "much better",
+                  "ru": "намного лучше"
+                },
+                {
+                  "en": "as fast as",
+                  "ru": "так же быстро, как"
+                },
+                {
+                  "en": "have you ever",
+                  "ru": "ты когда-нибудь..."
+                },
+                {
+                  "en": "next month",
+                  "ru": "в следующем месяце"
+                }
+              ]
+            },
+            {
+              "kind": "fill_blank",
+              "prompt": "Сравни два города (сравнительная степень)",
+              "hint": "прилагательное cheap → дешевле",
+              "template": "Taking the train is much ___ than flying.",
+              "answers": [
+                "cheaper"
+              ],
+              "full_sentence": "Taking the train is much cheaper than flying.",
+              "explanation": "Короткое прилагательное cheap образует сравнительную степень через -er: cheaper."
+            },
+            {
+              "kind": "listening",
+              "prompt": "Послушай вопрос и выбери точный вариант",
+              "audio_text": "Have you ever tried cooking Thai food at home?",
+              "options": [
+                "Did you try cooking Thai food yesterday?",
+                "Have you ever tried cooking Thai food at home?",
+                "Are you going to cook Thai food tonight?"
+              ],
+              "correct": 1,
+              "explanation": "Have you ever + V3 — главный шаблон для вопросов о жизненном опыте."
+            }
+          ]
         },
         {
           "id": 105,
@@ -2882,7 +3091,65 @@
               "content": "История держится на контрасте: Continuous показывает, что уже происходило, Simple сообщает, что изменило ситуацию."
             }
           ],
-          "catalog_visible": true
+          "catalog_visible": true,
+          "game_exercises": [
+            {
+              "kind": "word_bank",
+              "prompt": "Собери предложение с фоном и внезапным событием",
+              "hint": "«Пока я шёл домой, начался дождь»",
+              "sentence": "While I was walking home it started raining",
+              "distractors": [
+                "walked",
+                "starts"
+              ],
+              "explanation": "Длительный фон — Past Continuous (was walking), внезапное действие — Past Simple (started)."
+            },
+            {
+              "kind": "match_pairs",
+              "prompt": "Соедини связки для живого рассказа",
+              "pairs": [
+                {
+                  "en": "suddenly",
+                  "ru": "вдруг / внезапно"
+                },
+                {
+                  "en": "meanwhile",
+                  "ru": "тем временем"
+                },
+                {
+                  "en": "in the end",
+                  "ru": "в конце концов"
+                },
+                {
+                  "en": "at first",
+                  "ru": "сначала"
+                }
+              ]
+            },
+            {
+              "kind": "fill_blank",
+              "prompt": "Впиши форму Past Continuous",
+              "hint": "cook → готовила (в процессе)",
+              "template": "She ___ dinner when the phone suddenly rang.",
+              "answers": [
+                "was cooking"
+              ],
+              "full_sentence": "She was cooking dinner when the phone suddenly rang.",
+              "explanation": "Фоновое действие в процессе: was/were + V-ing → was cooking."
+            },
+            {
+              "kind": "listening",
+              "prompt": "Послушай фрагмент истории и выбери услышанное",
+              "audio_text": "I was looking for my keys when I realized they were in my pocket.",
+              "options": [
+                "I looked for my keys and found them on the table.",
+                "I was looking for my keys when I realized they were in my pocket.",
+                "I am looking for my keys right now."
+              ],
+              "correct": 1,
+              "explanation": "Отличная связка Past Continuous (was looking) + Past Simple (realized)."
+            }
+          ]
         },
         {
           "id": 106,
@@ -3116,7 +3383,65 @@
               "content": "Should советует, must/have to обязывают, mustn't запрещает, might оставляет вероятность."
             }
           ],
-          "catalog_visible": true
+          "catalog_visible": true,
+          "game_exercises": [
+            {
+              "kind": "word_bank",
+              "prompt": "Собери вежливую просьбу для живого общения",
+              "hint": "«Не мог бы ты помочь мне с этой задачей?»",
+              "sentence": "Could you help me with this task please",
+              "distractors": [
+                "must",
+                "helping"
+              ],
+              "explanation": "Could you + V1 звучит естественно и вежливо в любой ситуации."
+            },
+            {
+              "kind": "match_pairs",
+              "prompt": "Соедини разговорные фразы уверенной речи",
+              "pairs": [
+                {
+                  "en": "In my opinion",
+                  "ru": "По моему мнению"
+                },
+                {
+                  "en": "That makes sense",
+                  "ru": "В этом есть смысл"
+                },
+                {
+                  "en": "To be honest",
+                  "ru": "Честно говоря"
+                },
+                {
+                  "en": "Sounds great",
+                  "ru": "Звучит отлично"
+                }
+              ]
+            },
+            {
+              "kind": "fill_blank",
+              "prompt": "Дай дружеский совет (модальный глагол)",
+              "hint": "тебе стоит → should",
+              "template": "You ___ take a short break before the meeting.",
+              "answers": [
+                "should"
+              ],
+              "full_sentence": "You should take a short break before the meeting.",
+              "explanation": "Should — лучший выбор для мягкого совета."
+            },
+            {
+              "kind": "listening",
+              "prompt": "Послушай реплику и выбери, что ты услышал",
+              "audio_text": "To be honest, I think we should start earlier tomorrow.",
+              "options": [
+                "To be honest, I think we should start earlier tomorrow.",
+                "Honestly, we started too late yesterday.",
+                "I think we can finish earlier today."
+              ],
+              "correct": 0,
+              "explanation": "Связка To be honest + I think we should — готовый шаблон для выражения мнения."
+            }
+          ]
         },
         {
           "id": 107,

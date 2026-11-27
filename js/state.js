@@ -206,10 +206,9 @@
       const active = activeLanguageCodes();
       const autoMode = hasAdvancedWorkspaceData() ? "advanced" : "simple";
       const legacyDark = ["glass", "cyber", "hacker", "nordic"];
-      const preferredTheme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       const storedTheme = stored?.theme === "light" || stored?.theme === "dark"
         ? stored.theme
-        : legacyDark.includes(stored?.theme) ? "dark" : preferredTheme;
+        : legacyDark.includes(stored?.theme) ? "dark" : "light";
       state.settings = {
         font: stored && stored.font === "large" ? "large" : "normal",
         language: stored && active.includes(stored.language) ? stored.language : (active[0] || "en"),

@@ -1634,6 +1634,9 @@
       initWriters(lesson);
       initQuizzes(lesson);
       setupBlockReader();
+      if (window.LinguaGame && typeof window.LinguaGame.mountLessonGame === "function") {
+        window.LinguaGame.mountLessonGame(lesson);
+      }
       state.scrollCleanup = setupScrollTracking();
       scrollToTopInstant();
       const storedResume = window.sessionStorage.getItem("lingua_resume_block");

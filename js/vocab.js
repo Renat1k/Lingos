@@ -1060,7 +1060,10 @@
       if (topbarProgress) topbarProgress.setAttribute("aria-label", `Избранное: ${favorites} из ${total}`);
       document.title = `LINGUA/OS — ${languageLabel(currentLanguage())} Vocabulary`;
       const footerMeta = document.getElementById("footerMeta");
-      if (footerMeta) footerMeta.textContent = `lexicon / ${currentLanguage()} / ${total} words · v2.22`;
+      if (footerMeta) footerMeta.textContent = `lexicon / ${currentLanguage()} / ${total} words · v3.0`;
+      if (window.LinguaGame && typeof window.LinguaGame.mountVocabQuizletModes === "function") {
+        window.LinguaGame.mountVocabQuizletModes();
+      }
       scrollToTopInstant();
     }
 
